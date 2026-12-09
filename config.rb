@@ -59,8 +59,10 @@ helpers do
     end
   end
 
+  # The release post for the highest version, so a patch for an older line doesn't replace it.
   def recent_release_post
-    blog.articles.find { |a| a.tags.include?("release") }
+    releases = blog.articles.select { |a| a.tags.include?("release") && a.title[/Padrino \d+(\.\d+)+/] }
+    releases.max_by { |a| [Gem::Version.new(a.title[/Padrino (\d+(?:\.\d+)+)/, 1]), a.date] }
   end
 
   def guides

@@ -146,6 +146,7 @@ components:
       - [sqlite, SQLite]
       - [postgres, PostgreSQL]
       - [mysql2, MySQL]
+      - [trilogy, Trilogy]
   - name: Templates
     flag: renderer
     preset: slim
@@ -161,8 +162,6 @@ components:
       - [rspec, RSpec]
       - [minitest, Minitest]
       - [cucumber, Cucumber]
-      - [shoulda, Shoulda]
-      - [bacon, Bacon]
       - [testunit, Test::Unit]
   - name: Mocking
     flag: mock
@@ -178,10 +177,9 @@ components:
   - name: JavaScript
     flag: script
     options:
+      - [ujs, UJS]
+      - [htmx, htmx]
       - [jquery, jQuery]
-      - [prototype, Prototype]
-      - [mootools, MooTools]
-      - [dojo, Dojo]
       - [vite, Vite]
   - name: Server
     flag: server

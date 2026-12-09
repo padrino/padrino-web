@@ -185,11 +185,11 @@ components:
       - [vite, Vite]
   - name: Server
     flag: server
-    blank: WEBrick
+    blank: Puma
     options:
       - [thin, Thin]
-      - [puma, Puma]
       - [falcon, Falcon]
+      - [webrick, WEBrick]
 sinatra_code:
   file: app.rb
   lang: ruby

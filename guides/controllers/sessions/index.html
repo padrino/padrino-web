@@ -52,7 +52,9 @@ the secret yourself, so all your application instances share it:</p>
 </code></pre></div>
 <p>Projects generated with Padrino 0.18.0 or later already read <code>SESSION_SECRET</code>
 in <code>config/apps.rb</code>, with a fallback value generated with the project for when
-it isn&#39;t set. Don&#39;t rely on that committed value in production:</p>
+it isn&#39;t set. Don&#39;t rely on that committed value in production: in Padrino 0.19
+an app in production prints a warning at boot when its session secret appears in
+<code>config/apps.rb</code> or the app file, and in Padrino 1.0 it will refuse to boot.</p>
 <div class="highlight"><pre class="syntax ruby"><code><span class="n">set</span> <span class="ss">:session_secret</span><span class="p">,</span> <span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'SESSION_SECRET'</span><span class="p">)</span> <span class="p">{</span> <span class="s1">'...'</span> <span class="p">}</span> <span class="c1"># the generated value</span>
 </code></pre></div>
 <p>Older projects set only a random one there. The secret must be at least 64
@@ -91,4 +93,60 @@ on your own machine, needs <code>secure: false</code>.</p>
 
 <p>The apps of a project share one session cookie, so give each of them the same
 <code>secure:</code> setting: an app without it rewrites the cookie without the flag.</p>
-<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/05_controllers/11_sessions.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-10-31</span></div><nav aria-label="Guides" class="pager"><a href="/guides/controllers/rendering/" class="pager__link pager__link--prev" rel="prev"><span class="pager__label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</span><span class="pager__title">Rendering</span></a><a href="/guides/controllers/csrf-protection/" class="pager__link pager__link--next" rel="next"><span class="pager__label">Next<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="pager__title">CSRF Protection</span></a></nav></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#cookie-flags">Cookie flags</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>
+<h2 id="flash-messages">Flash Messages</h2>
+<p>The flash carries a short message, such as &quot;Post was created.&quot;, over to the
+next request, usually the page you redirect to. It is kept in the session, so
+the app needs sessions turned on; apps generated by Padrino have them, except
+<code>--api</code> projects. Without
+sessions, messages set for the next request are dropped without an error.</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="n">post</span> <span class="ss">:create</span> <span class="k">do</span>
+  <span class="vi">@post</span> <span class="o">=</span> <span class="no">Post</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="ss">:post</span><span class="p">])</span>
+  <span class="k">if</span> <span class="vi">@post</span><span class="p">.</span><span class="nf">save</span>
+    <span class="n">flash</span><span class="p">[</span><span class="ss">:notice</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Post was created.'</span>
+    <span class="n">redirect</span> <span class="n">url</span><span class="p">(</span><span class="ss">:posts</span><span class="p">,</span> <span class="ss">:index</span><span class="p">)</span>
+  <span class="k">else</span>
+    <span class="n">flash</span><span class="p">.</span><span class="nf">now</span><span class="p">[</span><span class="ss">:error</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Post could not be saved.'</span>
+    <span class="n">render</span> <span class="s1">'posts/new'</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p><code>flash[:notice] = &#39;...&#39;</code> sets a message for a later request. It stays in the
+session until a request uses the flash (reads it, sets a message or calls
+<code>flash_tag</code>): that request sees it, and later ones don&#39;t. A request that never
+touches the flash, such as a JSON endpoint or a missing page, leaves it
+waiting, and a request that only sets a new message drops the waiting one
+without showing it. <code>not_found</code> for an unmatched path and <code>error</code> for a raised
+exception follow the same rule. Blocks reached through <code>halt</code>, the <code>not_found</code>
+helper or a 405 status do not clear a waiting message or save a new one.
+Reading <code>flash[:notice]</code> returns the message that arrived with the current
+request, so a message you set is not visible until a later one.</p>
+
+<p><code>flash.now[:error] = &#39;...&#39;</code> sets a message for the current request only, for a
+page you render instead of redirecting. It works without sessions.</p>
+
+<p><code>redirect</code> also takes the messages as a hash, after the URL or after a status
+code:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="n">redirect</span> <span class="n">url</span><span class="p">(</span><span class="ss">:posts</span><span class="p">,</span> <span class="ss">:index</span><span class="p">),</span> <span class="ss">notice: </span><span class="s1">'Post was created.'</span>
+<span class="n">redirect</span> <span class="n">url</span><span class="p">(</span><span class="ss">:posts</span><span class="p">,</span> <span class="ss">:index</span><span class="p">),</span> <span class="mi">301</span><span class="p">,</span> <span class="ss">notice: </span><span class="s1">'This page has moved.'</span>
+</code></pre></div>
+<p>With padrino-helpers loaded (every project except <code>--api</code>), a symbol in this
+hash is translated with <code>I18n.translate</code>, so
+<code>notice: :post_created</code> shows the translation of <code>post_created</code> (a missing key
+shows I18n&#39;s &quot;Translation missing&quot; text). <code>flash[:notice] = :post_created</code>
+stores the symbol as it is.</p>
+
+<p>To change what reaches the next request:</p>
+
+<ul>
+<li><code>flash.keep</code> passes all the messages of the current request on to the next
+one, and <code>flash.keep(:notice)</code> passes only that one.</li>
+<li><code>flash.discard</code> drops the messages set for the next request, and
+<code>flash.discard(:notice)</code> drops only that one.</li>
+</ul>
+
+<p><code>flash.notice = &#39;...&#39;</code>, <code>flash.error = &#39;...&#39;</code> and <code>flash.success = &#39;...&#39;</code> are
+shortcuts for <code>flash[:notice] = &#39;...&#39;</code> and so on. To show the messages in a
+view, use <code>flash_tag</code>, one of the
+<a href="/guides/application-helpers/asset-helpers" title="asset helpers">asset helpers</a>:</p>
+<div class="highlight"><pre class="syntax haml"><code><span class="p">=</span> <span class="n">flash_tag</span><span class="p">(</span><span class="ss">:notice</span><span class="p">,</span> <span class="ss">:error</span><span class="p">)</span>
+</code></pre></div><footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/05_controllers/11_sessions.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-12-09</span></div><nav aria-label="Guides" class="pager"><a href="/guides/controllers/rendering/" class="pager__link pager__link--prev" rel="prev"><span class="pager__label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</span><span class="pager__title">Rendering</span></a><a href="/guides/controllers/csrf-protection/" class="pager__link pager__link--next" rel="next"><span class="pager__label">Next<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="pager__title">CSRF Protection</span></a></nav></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#cookie-flags">Cookie flags</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#flash-messages">Flash Messages</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>

@@ -131,6 +131,33 @@ You can then reference the URLs using the same `url_for` method:
 = link_to 'admin other page', url_for(:admin, :other, id: 25, name: :foo)
 ```
 
+Values captured by name from the path—`:name`, `{name}`, `with:`, `parent:`,
+named splats (`*name`), and named Regexp groups—take precedence over a query or
+body parameter of the same name, even when the route has no `params:` filter:
+
+```ruby
+Demo::App.controllers do
+  get '/items/{id}' do
+    # GET /items/42?id=99 => "42"
+    params[:id]
+  end
+end
+```
+
+### Percent-Decoding of Route Captures
+
+Route captures—named parameters (`:id`), `with:`, `parent:`, block arguments,
+unnamed and named splats (`*`, `*path`), `provides:`/`:format`, and
+`recognize_path`—are percent-decoded once, matching Sinatra 4:
+
+- `/files/a%2Fb` matches `get '/files/:name'` with `params[:name] == 'a/b'`.
+- `/files/a%252Fb` gives `params[:name] == 'a%2Fb'` (not `'a/b'`), and
+  `/files/%2525` gives `'%25'`.
+- Double-encoded extensions such as `/doc.%256Ason` do not match
+  `provides: [:json]`.
+- Unlike Sinatra, paths that decode to invalid UTF-8 (such as `/files/%FF`)
+  do not match any route (`404`), while `/files/%25FF` decodes once to valid UTF-8 `'%FF'`.
+
 ### Nested Routes
 
 You can specify parent resources in padrino with the `:parent` option on the

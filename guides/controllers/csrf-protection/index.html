@@ -39,6 +39,13 @@ apps turn them on with
 sessions are off, Padrino prints a warning and every request, GETs included, is
 rejected with <code>403 Forbidden</code>.</p>
 
+<p>Conversely, an app that enables <code>sessions</code> without setting <code>protect_from_csrf</code>
+prints a deprecation warning once when its middleware is first built: in
+Padrino 1.0, CSRF protection will be on whenever sessions are enabled. Set
+<code>enable :protect_from_csrf</code> to turn it on now, or <code>disable :protect_from_csrf</code>
+(in the app or <code>Padrino.configure_apps</code>) to keep it off and silence the
+warning.</p>
+
 <p>To use another session store, pass it to the <code>sessions</code> setting so that Padrino
 adds it before the CSRF check:</p>
 <div class="highlight"><pre class="syntax ruby"><code><span class="n">set</span> <span class="ss">:sessions</span><span class="p">,</span> <span class="ss">use: </span><span class="no">Rack</span><span class="o">::</span><span class="no">Session</span><span class="o">::</span><span class="no">Pool</span><span class="p">,</span> <span class="ss">config: </span><span class="p">{</span> <span class="ss">same_site: :lax</span><span class="p">,</span> <span class="ss">expire_after: </span><span class="mi">2592000</span> <span class="p">}</span>
@@ -179,7 +186,8 @@ excluding <code>Rack::Protection::PathTraversal</code>.</p>
 encoded slash—such as <code>GET /files/a%2Fb</code> for <code>get &#39;/files/:name&#39;</code>—becomes
 <code>/files/a/b</code> and stops matching that route (returning <code>404</code>). With Padrino&#39;s
 default <code>except: :path_traversal</code>, the route matches and receives
-<code>params[:name] == &#39;a/b&#39;</code>:</p>
+<code>params[:name] == &#39;a/b&#39;</code> (decoded once, matching Sinatra 4, so
+<code>GET /files/a%252Fb</code> receives <code>&#39;a%2Fb&#39;</code>):</p>
 <div class="highlight"><pre class="syntax ruby"><code><span class="k">class</span> <span class="nc">FilesApp</span> <span class="o">&lt;</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Application</span>
   <span class="n">get</span> <span class="s1">'/files/:name'</span> <span class="k">do</span>
     <span class="n">params</span><span class="p">[</span><span class="ss">:name</span><span class="p">]</span>

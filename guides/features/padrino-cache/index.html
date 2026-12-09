@@ -20,11 +20,20 @@ stores.</p>
 <p>Padrino-cache can reduce the processing load on your site very effectively
 with minimal configuration.</p>
 
-<p>By default, the component caches pages in a file store at <code>tmp/&lt;app_name&gt;/cache</code>
-within your project root, where <code>&lt;app_name&gt;</code> is the app&#39;s <code>app_name</code> setting:
-<code>tmp/my_project/app/cache</code> for <code>MyProject::App</code>. Entries in this store
-correspond directly to the request issued to your server. In other words,
-responses are cached based on request URL, with one cache entry per URL.</p>
+<p>By default, a named app class caches pages in a file store at
+<code>tmp/&lt;app_name&gt;/cache</code> within your project root (<code>tmp/my_project/app/cache</code> for
+<code>MyProject::App</code>, or <code>tmp/&lt;underscored_class_name&gt;/cache</code> for a named
+<code>Sinatra::Base</code> subclass). An app class with no name when it registers
+<code>Padrino::Cache</code> (<code>Sinatra.new</code>, <code>Class.new(Padrino::Application)</code>, or a class
+inside an anonymous module, even if assigned to a constant afterwards) caches
+in memory (<code>:LRUHash</code>, per process) instead of on disk; set <code>:app_name</code> or
+<code>:cache</code> before <code>register Padrino::Cache</code> to use a file store. Default page cache keys are
+namespaced as <code>&quot;@&lt;digest&gt;#{env[&#39;PATH_INFO&#39;]}&quot;</code> by app, mount point, HTTP verb
+(<code>GET</code> and its <code>HEAD</code> share a key), route identity and conditions, <code>host:</code> (for
+<code>host:</code> routes), negotiated format (for <code>provides:</code> routes), and an optional
+<code>set :cache_namespace, ENV[&#39;RELEASE&#39;]</code> setting. The query string, cookies,
+and session are not part of the default key—use <code>cache_key</code> when a page varies
+on them.</p>
 
 <p>This behavior is referred to as &quot;page-level caching.&quot; If this strategy meets
 your needs, you can enable it very easily:</p>
@@ -117,9 +126,17 @@ until you need it. Start at the page level and see if it works for you.</p>
 </code></pre></div><h3 id="page-caching">Page Caching</h3>
 <p>As described above in the &quot;Caching Quickstart&quot; section, page caching is very
 easy to integrate into your application. To turn it on, simply provide the
-<code>:cache =&gt; true</code> option on either a controller or one of its routes. By
-default, cached content is persisted with a &quot;file store&quot;--that is, in a
-subdirectory of your application root.</p>
+<code>:cache =&gt; true</code> option on either a controller or one of its routes. For named
+app classes, cached content is persisted in a file store under <code>tmp/</code> by
+default; unnamed app classes cache in memory (see
+<a href="#caching-store">Caching Store</a>).</p>
+
+<p>A page is stored only for <code>GET</code> and <code>HEAD</code> requests whose final status is <code>200</code>
+after every route, controller, and app <code>after</code> filter has finished. Non-200
+responses—whether set with <code>status</code>, returned as <code>[status, body]</code>, halted, or
+changed in an <code>after</code> filter—are not cached, nor are responses where an <code>after</code>
+filter raises or calls <code>pass</code>. If the cache store fails while saving a page,
+the error is logged and the page is still returned.</p>
 <h4 id="code-expires-seconds-code"><code>expires( seconds )</code></h4>
 <p>This helper is used within a controller or route to indicate how often cached
 <em>page-level</em> content should persist in the cache.</p>
@@ -283,16 +300,22 @@ cache <code>url?page=1</code> separately from  <code>url?page=2</code>:</p>
 <span class="no">Padrino</span><span class="p">.</span><span class="nf">cache</span><span class="p">.</span><span class="nf">clear</span>
 </code></pre></div>
 <p>The Padrino cache constructor <code>Padrino::Cache.new</code> calls <code>Moneta.new</code> to
-create a cache instance. Please refer to the <a href="http://rubydoc.info/gems/moneta">Moneta
+create a cache instance. In Padrino 1.0, <code>moneta</code> becomes an optional
+dependency (only <code>:File</code>, <code>:LRUHash</code>, and <code>:Memory</code> will work without it), and
+<code>Padrino::Cache.new</code> prints a deprecation warning once per process when called
+with another adapter (such as <code>:Redis</code>, <code>:Memcached</code>, or <code>:Mongo</code>) or with
+Moneta-specific options unless <code>gem &#39;moneta&#39;</code> is listed in your <code>Gemfile</code>. Add
+<code>gem &#39;moneta&#39;</code> to your <code>Gemfile</code> if you use those adapters or options or call
+<code>Moneta.new</code> / <code>Moneta.build</code> directly. Please refer to the <a href="http://rubydoc.info/gems/moneta">Moneta
 documentation</a> if you have special
 requirements, for example if you want to configure the marshalling mechanism
 or use a more exotic backend. For fragment caching, keep a serializer that
 preserves the string&#39;s class (such as Marshal, which the default stores use);
 stores using YAML or JSON escape cached HTML on a cache hit.</p>
-<h3 id="application-caching-options">Application Caching Options</h3><div class="highlight"><pre class="syntax ruby"><code><span class="n">set</span> <span class="ss">:cache</span><span class="p">,</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Cache</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">:LRUHash</span><span class="p">)</span> <span class="c1"># in-memory</span>
+<h3 id="application-caching-options">Application Caching Options</h3><div class="highlight"><pre class="syntax ruby"><code><span class="n">set</span> <span class="ss">:cache</span><span class="p">,</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Cache</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">:LRUHash</span><span class="p">)</span> <span class="c1"># in-memory (default for unnamed app classes)</span>
 <span class="n">set</span> <span class="ss">:cache</span><span class="p">,</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Cache</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">:Memcached</span><span class="p">)</span>
 <span class="n">set</span> <span class="ss">:cache</span><span class="p">,</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Cache</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">:Redis</span><span class="p">)</span>
-<span class="n">set</span> <span class="ss">:cache</span><span class="p">,</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Cache</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">:File</span><span class="p">,</span> <span class="ss">dir: </span><span class="no">Padrino</span><span class="p">.</span><span class="nf">root</span><span class="p">(</span><span class="s1">'tmp'</span><span class="p">,</span> <span class="n">app_name</span><span class="p">.</span><span class="nf">to_s</span><span class="p">,</span> <span class="s1">'cache'</span><span class="p">))</span> <span class="c1"># default choice</span>
+<span class="n">set</span> <span class="ss">:cache</span><span class="p">,</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Cache</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">:File</span><span class="p">,</span> <span class="ss">dir: </span><span class="no">Padrino</span><span class="p">.</span><span class="nf">root</span><span class="p">(</span><span class="s1">'tmp'</span><span class="p">,</span> <span class="n">app_name</span><span class="p">.</span><span class="nf">to_s</span><span class="p">,</span> <span class="s1">'cache'</span><span class="p">))</span> <span class="c1"># default for named app classes</span>
 </code></pre></div>
 <p>You can manage your cache from anywhere in your app:</p>
 <div class="highlight"><pre class="syntax ruby"><code><span class="no">MyApp</span><span class="p">.</span><span class="nf">cache</span><span class="p">[</span><span class="s1">'val'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'test'</span>
@@ -339,6 +362,22 @@ user a favor and instantly re-render the feed.</p>
 <p>Normally, this example will only re-cache feed content every 60 seconds, but
 it will do so immediately if any tweets have been deleted.</p>
 <h4 id="page-level-expiration">Page-level expiration</h4>
-<p>Page-level expiration works exactly like the example above--by using <code>expire</code>
-in your controller. The key is typically <code>env[&#39;PATH_INFO&#39;]</code>.</p>
-<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/03_features/04_padrino-cache.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-11-24</span></div><nav aria-label="Guides" class="pager"><a href="/guides/features/padrino-mailer/" class="pager__link pager__link--prev" rel="prev"><span class="pager__label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</span><span class="pager__title">Padrino Mailer</span></a><a href="/guides/features/mounting-applications/" class="pager__link pager__link--next" rel="next"><span class="pager__label">Next<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="pager__title">Mounting Applications</span></a></nav></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#caching-quickstart">Caching Quickstart</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#helpers">Helpers</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#page-caching">Page Caching</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#fragment-caching">Fragment Caching</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#caching-urls-with-query-strings">Caching URLs with query strings</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#caching-store">Caching Store</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#global-caching-options">Global Caching Options</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#application-caching-options">Application Caching Options</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#expiring-cached-content">Expiring Cached Content</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#code-expire-key-code">expire( *key )</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>
+<p>Expire cached pages from a controller with <code>expire</code>:</p>
+
+<ul>
+<li><code>expire(&#39;/foo&#39;)</code> clears matching cached routes for that path in the current
+mount and host mapping (except <code>provides: :any</code>; prefer an explicit format
+list on cached routes).</li>
+<li><code>expire(:show, id)</code> clears a named route (pass <code>expire(:index, {})</code> for a
+no-argument named route; a single Symbol <code>expire(:index)</code> deletes only an
+explicit <code>cache_key :index</code>).</li>
+<li><code>expire(&#39;app.example.com/foo&#39;)</code> clears routes with a <code>host:</code> option.</li>
+</ul>
+
+<p>Because default page keys are namespaced, direct <code>MyApp.cache.delete(&#39;/foo&#39;)</code>
+calls no longer remove default page entries; set an explicit <code>cache_key</code> (with
+all varying inputs) if you expire entries directly on the store. For rolling
+deploys with persistent stores (<code>File</code>, Redis, Memcached) that change cached
+routes, conditions, or filters, bump <code>set :cache_namespace, ENV[&#39;RELEASE&#39;]</code> so
+old and new processes do not share default keys.</p>
+<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/03_features/04_padrino-cache.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-12-02</span></div><nav aria-label="Guides" class="pager"><a href="/guides/features/padrino-mailer/" class="pager__link pager__link--prev" rel="prev"><span class="pager__label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Previous</span><span class="pager__title">Padrino Mailer</span></a><a href="/guides/features/mounting-applications/" class="pager__link pager__link--next" rel="next"><span class="pager__label">Next<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="pager__title">Mounting Applications</span></a></nav></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#caching-quickstart">Caching Quickstart</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#helpers">Helpers</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#page-caching">Page Caching</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#fragment-caching">Fragment Caching</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#caching-urls-with-query-strings">Caching URLs with query strings</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#caching-store">Caching Store</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#global-caching-options">Global Caching Options</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#application-caching-options">Application Caching Options</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#expiring-cached-content">Expiring Cached Content</a></li><li class="toc__item toc__item--h3"><a class="toc__link" href="#code-expire-key-code">expire( *key )</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>

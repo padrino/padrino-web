@@ -5,6 +5,26 @@
     <description>Blog - Padrino Ruby Web Framework</description>
     <link>http://padrinorb.com/</link>
     <item>
+      <title>Padrino 0.18.8 release</title>
+      <link>http://padrinorb.com/blog/padrino-0-18-8/</link>
+      <description>&lt;p&gt;Padrino 0.18.8 brings two padrino-admin login fixes from &lt;a href="/blog/padrino-0-19-0/"&gt;0.19.0&lt;/a&gt; to 0.18.x, for apps that aren&amp;#39;t ready to move to 0.19 yet. Both are security fixes, so everyone on 0.18.x who uses padrino-admin should upgrade. Existing admin apps get the first with the gem update; the second needs a short edit to the generated account model, described below.&lt;/p&gt;
+&lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A new session id at login and logout.&lt;/strong&gt; padrino-admin&amp;#39;s &lt;code&gt;set_current_account&lt;/code&gt; gives the session a new id whenever the logged-in account changes: at login, at logout and when switching accounts. The session keeps its other data, and logging out removes only this app&amp;#39;s account key (&lt;a href="https://github.com/padrino/padrino-framework/pull/2487"&gt;#2487&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Generated &lt;code&gt;authenticate&lt;/code&gt;.&lt;/strong&gt; The account model from &lt;code&gt;padrino g admin&lt;/code&gt; compares a password hash even when no account matches the email, and &lt;code&gt;authenticate&lt;/code&gt; still returns nil (&lt;a href="https://github.com/padrino/padrino-framework/pull/2487"&gt;#2487&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="upgrading-from-0-18-7"&gt;Upgrading from 0.18.7&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;In your Gemfile, change &lt;code&gt;gem &amp;#39;padrino&amp;#39;, &amp;#39;~&amp;gt; 0.18.7&amp;#39;&lt;/code&gt; (or &lt;code&gt;&amp;#39;0.18.7&amp;#39;&lt;/code&gt;) to &lt;code&gt;gem &amp;#39;padrino&amp;#39;, &amp;#39;~&amp;gt; 0.18.8&amp;#39;&lt;/code&gt;, then run &lt;code&gt;bundle update padrino&lt;/code&gt;. If your Gemfile lists the &lt;code&gt;padrino-*&lt;/code&gt; gems instead, set each to &lt;code&gt;&amp;#39;~&amp;gt; 0.18.8&amp;#39;&lt;/code&gt; and update them by name.&lt;/li&gt;
+&lt;li&gt;The account model in an existing project was generated with your app, so it doesn&amp;#39;t change with the gem. To get the second fix, edit &lt;code&gt;self.authenticate&lt;/code&gt; in &lt;code&gt;models/account.rb&lt;/code&gt; as the &lt;a href="https://github.com/padrino/padrino-framework/blob/0.18.8/CHANGES.rdoc"&gt;changelog&lt;/a&gt; shows.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;Nothing else changes: Ruby 2.7.8 or later, Sinatra 4 and Rack 3 are still required.&lt;/p&gt;
+</description>
+      <pubDate>Wed, 9 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://padrinorb.com/blog/padrino-0-18-8/</guid>
+    </item>
+    <item>
       <title>Padrino 0.19.0 release</title>
       <link>http://padrinorb.com/blog/padrino-0-19-0/</link>
       <description>&lt;p&gt;Padrino 0.19.0 is out. It gathers the breaking changes and deprecation warnings listed below into one upgrade, adds a handful of generator components and view helpers, and makes development reloads safe under threaded servers. Each breaking change has a WARN or REMOVE line in the &lt;a href="https://github.com/padrino/padrino-framework/blob/0.19.0/CHANGES.rdoc"&gt;changelog&lt;/a&gt; that says what to do. Thanks to &lt;a href="https://github.com/achiurizo"&gt;@achiurizo&lt;/a&gt; and &lt;a href="https://github.com/nesquena"&gt;@nesquena&lt;/a&gt;, and to everyone who tried 0.19.0.rc1.&lt;/p&gt;
@@ -175,33 +195,6 @@
 </description>
       <pubDate>Wed, 4 Nov 2026 00:00:00 +0000</pubDate>
       <guid>http://padrinorb.com/blog/padrino-0-18-4/</guid>
-    </item>
-    <item>
-      <title>Padrino 0.18.3 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-18-3/</link>
-      <description>&lt;p&gt;Padrino 0.18.3 is a security release. Request paths are now compared the way the router matches them in &lt;code&gt;before&lt;/code&gt;/&lt;code&gt;after&lt;/code&gt; filters, &lt;code&gt;protect_from_csrf&lt;/code&gt; &lt;code&gt;except:&lt;/code&gt; entries and padrino-admin access rules, and form tokens written on CSRF-exempt pages are accepted again. Everyone on 0.18.x should upgrade. Thanks to &lt;code&gt;@achiurizo&lt;/code&gt; for finding and fixing these with us. The advisories, &lt;a href="https://github.com/padrino/padrino-framework/security/advisories/GHSA-gxmf-3hr3-52rc"&gt;GHSA-gxmf-3hr3-52rc&lt;/a&gt; (padrino-core) and &lt;a href="https://github.com/padrino/padrino-framework/security/advisories/GHSA-2v9v-xpxc-g5p4"&gt;GHSA-2v9v-xpxc-g5p4&lt;/a&gt; (padrino-admin), have the details.&lt;/p&gt;
-&lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Request paths in one place.&lt;/strong&gt; Static files, filters, &lt;code&gt;protect_from_csrf&lt;/code&gt; &lt;code&gt;except:&lt;/code&gt; entries and padrino-admin &lt;code&gt;protect&lt;/code&gt;/&lt;code&gt;allow&lt;/code&gt; rules now share one tested helper and compare the request path in the forms the router matches; compiled routes match the whole path (&lt;a href="https://github.com/padrino/padrino-framework/pull/2492"&gt;#2492&lt;/a&gt;, &lt;code&gt;@achiurizo&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Form tokens.&lt;/strong&gt; With &lt;code&gt;disable :protection&lt;/code&gt; (or without &lt;code&gt;:remote_token&lt;/code&gt;), the token &lt;code&gt;form_tag&lt;/code&gt;, &lt;code&gt;csrf_token_field&lt;/code&gt; and &lt;code&gt;csrf_meta_tags&lt;/code&gt; write on a &lt;code&gt;protect_from_csrf except:&lt;/code&gt; page is accepted by later POSTs instead of returning 403 (&lt;a href="https://github.com/padrino/padrino-framework/pull/2507"&gt;#2507&lt;/a&gt;).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="upgrading-from-0-18-2"&gt;Upgrading from 0.18.2&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;In your Gemfile, change &lt;code&gt;gem &amp;#39;padrino&amp;#39;, &amp;#39;0.18.2&amp;#39;&lt;/code&gt; to &lt;code&gt;gem &amp;#39;padrino&amp;#39;, &amp;#39;~&amp;gt; 0.18.3&amp;#39;&lt;/code&gt;, then run &lt;code&gt;bundle update padrino&lt;/code&gt; (or, if it lists the &lt;code&gt;padrino-*&lt;/code&gt; gems, set each to &lt;code&gt;~&amp;gt; 0.18.3&lt;/code&gt; and update them by name).&lt;/li&gt;
-&lt;li&gt;Check these, as listed in the &lt;a href="https://github.com/padrino/padrino-framework/blob/0.18-stable/CHANGES.rdoc"&gt;changelog&lt;/a&gt;:
-
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Filter paths:&lt;/strong&gt; write a filter&amp;#39;s path decoded (&lt;code&gt;before(&amp;#39;/café&amp;#39;)&lt;/code&gt;). A filter that redirects to the same path with a format or a trailing slash can loop, so check &lt;code&gt;request.path_info&lt;/code&gt; first. A path filter also runs for forms of its path that other routes serve, so a filter that only sets state for a later check should name its route instead (&lt;code&gt;before(:list)&lt;/code&gt; with &lt;code&gt;get(:list)&lt;/code&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;except:&lt;/code&gt; entries:&lt;/strong&gt; write &lt;code&gt;protect_from_csrf&lt;/code&gt; and filter &lt;code&gt;except:&lt;/code&gt; paths as exact decoded Strings. A Regexp entry such as &lt;code&gt;/\.json\z/&lt;/code&gt; or &lt;code&gt;%r{\A/hooks/}&lt;/code&gt; may no longer exempt a POST it used to; list that path as a String, or set &lt;code&gt;csrf_protection: false&lt;/code&gt; on its route together with &lt;code&gt;enable :allow_disabled_csrf&lt;/code&gt; in the app.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;padrino-admin:&lt;/strong&gt; &lt;code&gt;protect&lt;/code&gt; Regexps can deny more paths than before; &lt;code&gt;allow&lt;/code&gt; a path to keep it allowed.&lt;/li&gt;
-&lt;li&gt;A request path that decodes to a newline gets 404.&lt;/li&gt;
-&lt;/ul&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;Nothing else changes: Ruby 2.7.8 or later, Sinatra 4 and Rack 3 are still required.&lt;/p&gt;
-</description>
-      <pubDate>Tue, 3 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>http://padrinorb.com/blog/padrino-0-18-3/</guid>
     </item>
   </channel>
 </rss>

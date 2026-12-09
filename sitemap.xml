@@ -385,6 +385,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://padrinorb.com/blog/padrino-0-18-8/</loc>
+    <lastmod>2026-12-09T18:35:58+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://padrinorb.com/blog/o-reilly-sinatra-up-and-running-book/</loc>
     <lastmod>2016-02-19T07:34:18+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -992,6 +998,12 @@
   </url>
   <url>
     <loc>https://padrinorb.com/blog/page/8/</loc>
+    <lastmod>2026-10-13T17:08:48+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://padrinorb.com/blog/page/9/</loc>
     <lastmod>2026-10-13T17:08:48+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

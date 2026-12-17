@@ -11,5 +11,6 @@ This is a guide intended to show you more features of Padrino.
 - [Extensions](/guides/features/extensions/ "Extensions")
 - [Rake Tasks](/guides/features/rake-tasks/ "Rake Tasks")
 - [Testing](/guides/features/testing/ "Testing")
+- [Authentication Without the Admin](/guides/features/authentication-without-the-admin/ "Authentication Without the Admin")
 
 

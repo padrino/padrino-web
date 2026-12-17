@@ -620,13 +620,19 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/features/padrino-admin/</loc>
-    <lastmod>2026-12-02T22:23:07+00:00</lastmod>
+    <lastmod>2026-12-17T03:44:16+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://padrinorb.com/guides/features/rake-tasks/</loc>
     <lastmod>2026-11-03T20:36:52+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://padrinorb.com/guides/features/authentication-without-the-admin/</loc>
+    <lastmod>2026-12-17T04:00:11+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -644,7 +650,7 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/features/overview/</loc>
-    <lastmod>2026-10-15T06:23:14+00:00</lastmod>
+    <lastmod>2026-12-17T03:44:16+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -794,7 +800,7 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/generators/projects/</loc>
-    <lastmod>2026-12-02T23:16:39+00:00</lastmod>
+    <lastmod>2026-12-17T03:40:24+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -836,13 +842,19 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/advanced-usage/padrino-and-omniauth-overview/</loc>
-    <lastmod>2026-11-11T09:30:25+00:00</lastmod>
+    <lastmod>2026-12-17T04:11:04+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://padrinorb.com/guides/advanced-usage/standalone-usage-in-sinatra/</loc>
     <lastmod>2026-11-11T03:32:10+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://padrinorb.com/guides/advanced-usage/api-mode/</loc>
+    <lastmod>2026-12-17T03:49:37+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -872,7 +884,7 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/advanced-usage/overview/</loc>
-    <lastmod>2026-10-14T19:43:38+00:00</lastmod>
+    <lastmod>2026-12-17T03:40:24+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

@@ -23,6 +23,42 @@ ActiveRecord/Sequel/Mongoid, etc ...) that are useful for web developers.</p>
 lib directory.</p>
 
 <hr>
+<h2 id="route-hooks">Route Hooks</h2>
+<p>When a route is defined, Padrino calls Sinatra&#39;s <code>invoke_hook</code> with
+<code>:route_added</code> and then <code>:padrino_route_added</code> on every module registered with
+<code>register</code>. Define the hook as a module method (<code>def self.padrino_route_added</code>)
+to inspect or wrap routes as they are declared:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="k">module</span> <span class="nn">RouteAudit</span>
+  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">recorded</span>
+    <span class="vi">@recorded</span> <span class="o">||=</span> <span class="p">[]</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">padrino_route_added</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="n">verb</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">block</span><span class="p">)</span>
+    <span class="n">recorded</span> <span class="o">&lt;&lt;</span> <span class="p">[</span><span class="n">verb</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">route</span><span class="p">.</span><span class="nf">name</span><span class="p">]</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="k">class</span> <span class="nc">MyApp</span> <span class="o">&lt;</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Application</span>
+  <span class="n">register</span> <span class="no">RouteAudit</span>
+
+  <span class="n">get</span> <span class="ss">:hello</span><span class="p">,</span> <span class="ss">map: </span><span class="s1">'/hello'</span> <span class="k">do</span>
+    <span class="s1">'hi'</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="no">RouteAudit</span><span class="p">.</span><span class="nf">recorded</span> <span class="c1"># =&gt; [["GET", "/hello", :hello], ["HEAD", "/hello", :hello]]</span>
+</code></pre></div>
+<ul>
+<li><code>padrino_route_added(route, verb, path, args, options, block)</code> runs after the
+route has been added to the router and receives the <code>route</code> object (so an
+extension can add a filter to it, as in <code>route.before_filters { ... }</code>).</li>
+<li><code>route_added(verb, path, block)</code> is the standard Sinatra hook and runs just
+before the route is added to the router.</li>
+<li><code>get</code> definitions trigger the hook twice: once for <code>GET</code> and once for <code>HEAD</code>.</li>
+<li>Routes defined before <code>register</code> don&#39;t reach the hook.</li>
+</ul>
+
+<hr>
 <h2 id="extension-list">Extension List</h2>
 <table><thead>
 <tr>
@@ -57,4 +93,4 @@ lib directory.</p>
 <td><a href="http://gist.github.com/313322#file_flashmiddleware.rb">gist</a></td>
 </tr>
 </tbody></table>
-<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/03_features/07_extensions.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-10-13</span></div></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#usage">Usage</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#extension-list">Extension List</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>
+<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/03_features/07_extensions.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-12-22</span></div></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#usage">Usage</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#route-hooks">Route Hooks</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#extension-list">Extension List</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>

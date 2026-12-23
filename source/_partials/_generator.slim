@@ -5,9 +5,9 @@
 form.generator data-generator=""
   .generator__fields
     - components.each do |component|
-      label.generator__field data-requires=(component.requires && component.requires.join(' '))
+      label.generator__field data-requires=(component.requires && component.requires.join(' ')) data-forbids=(component.forbids && component.forbids.join(' '))
         span.generator__label= component.name
-        select.generator__select name=component.flag
+        select.generator__select name=component.flag data-boolean=("true" if component.boolean)
           - unless component.required
             option value="" = component.blank || 'None'
           - component.options.each do |value, label|

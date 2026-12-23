@@ -326,17 +326,22 @@ function activateGenerator() {
   const output = form.querySelector('.generator__command');
   const copyButton = form.querySelector('.copy-button');
   const orm = form.elements.orm;
+  const mode = form.elements.mode;
 
   const update = () => {
     const parts = ['padrino g project blog'];
 
-    for (const field of form.querySelectorAll('[data-requires]')) {
-      field.hidden = !field.dataset.requires.split(' ').includes(orm.value);
+    for (const field of form.querySelectorAll('.generator__field')) {
+      const requires = field.dataset.requires ? field.dataset.requires.split(' ') : null;
+      const forbids = field.dataset.forbids ? field.dataset.forbids.split(' ') : null;
+      const missingRequired = requires && !requires.includes(orm.value);
+      const hasForbidden = forbids && mode && forbids.includes(mode.value);
+      field.hidden = Boolean(missingRequired || hasForbidden);
     }
 
     for (const select of form.querySelectorAll('select')) {
       if (select.value && !select.closest('label').hidden) {
-        parts.push(`--${select.name} ${select.value}`);
+        parts.push(select.dataset.boolean ? `--${select.value}` : `--${select.name} ${select.value}`);
       }
     }
 

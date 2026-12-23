@@ -150,6 +150,7 @@ components:
   - name: Templates
     flag: renderer
     preset: slim
+    forbids: [api]
     options:
       - [erb, ERB]
       - [haml, Haml]
@@ -166,8 +167,8 @@ components:
   - name: Mocking
     flag: mock
     options:
-      - [rr, RR]
       - [mocha, Mocha]
+      - [rr, RR (deprecated)]
   - name: Stylesheets
     flag: stylesheet
     options:
@@ -188,6 +189,14 @@ components:
       - [thin, Thin]
       - [falcon, Falcon]
       - [webrick, WEBrick]
+  - name: Mode
+    flag: mode
+    boolean: true
+    blank: Standard
+    options:
+      - [api, API]
+      - [tiny, Tiny]
+      - [lean, Lean]
 sinatra_code:
   file: app.rb
   lang: ruby

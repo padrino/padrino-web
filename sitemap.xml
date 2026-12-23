@@ -853,6 +853,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://padrinorb.com/guides/advanced-usage/rack-3-and-sinatra-4/</loc>
+    <lastmod>2026-12-23T15:25:23+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://padrinorb.com/guides/advanced-usage/api-mode/</loc>
     <lastmod>2026-12-17T03:49:37+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -884,7 +890,7 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/advanced-usage/overview/</loc>
-    <lastmod>2026-12-17T03:40:24+00:00</lastmod>
+    <lastmod>2026-12-23T15:19:37+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -908,7 +914,7 @@
   </url>
   <url>
     <loc>https://padrinorb.com/guides/introduction/press/</loc>
-    <lastmod>2026-11-11T09:41:56+00:00</lastmod>
+    <lastmod>2026-12-23T16:16:01+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

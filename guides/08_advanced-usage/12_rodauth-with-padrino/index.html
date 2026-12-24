@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><title>Padrino - Rodauth with Padrino</title><meta content="Rodauth is an authentication framework that runs as Rack middleware in front of your app. Use it when you need more than the login and roles of Padrino::Auth." name="description" /><link href="https://padrinorb.com/guides/advanced-usage/rodauth-with-padrino/" rel="canonical" /><meta content="website" property="og:type" /><meta content="Padrino" property="og:site_name" /><meta content="Padrino - Rodauth with Padrino" property="og:title" /><meta content="Rodauth is an authentication framework that runs as Rack middleware in front of your app. Use it when you need more than the login and roles of Padrino::Auth." property="og:description" /><meta content="https://padrinorb.com/guides/advanced-usage/rodauth-with-padrino/" property="og:url" /><meta content="https://padrinorb.com/images/og-image.png" property="og:image" /><meta content="summary_large_image" name="twitter:card" /><script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; } catch {}</script><meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color" /><meta content="#0c0c0e" media="(prefers-color-scheme: dark)" name="theme-color" /><link href="../../../images/favicons/apple-touch-icon-57x57-75d6516e.png" rel="apple-touch-icon" sizes="57x57" /><link href="../../../images/favicons/apple-touch-icon-60x60-76221479.png" rel="apple-touch-icon" sizes="60x60" /><link href="../../../images/favicons/apple-touch-icon-72x72-7bd96522.png" rel="apple-touch-icon" sizes="72x72" /><link href="../../../images/favicons/apple-touch-icon-76x76-30739e4d.png" rel="apple-touch-icon" sizes="76x76" /><link href="../../../images/favicons/apple-touch-icon-114x114-1b1963ee.png" rel="apple-touch-icon" sizes="114x114" /><link href="../../../images/favicons/apple-touch-icon-144x144-b3992622.png" rel="apple-touch-icon" sizes="144x144" /><link href="../../../images/favicons/apple-touch-icon-152x152-48259d13.png" rel="apple-touch-icon" sizes="152x152" /><link href="../../../images/favicons/apple-touch-icon-180x180-b8e9ebf6.png" rel="apple-touch-icon" sizes="180x180" /><link href="../../../images/favicons/favicon-32x32-c7d41b6f.png" rel="icon" sizes="32x32" type="image/png" /><link href="../../../images/favicons/favicon-194x194-a2b53f7f.png" rel="icon" sizes="194x194" type="image/png" /><link href="../../../images/favicons/favicon-96x96-1f5cec29.png" rel="icon" sizes="96x96" type="image/png" /><link href="../../../images/favicons/android-chrome-192x192-a15741d5.png" rel="icon" sizes="192x192" type="image/png" /><link href="../../../images/favicons/favicon-16x16-609a9b93.png" rel="icon" sizes="16x16" type="image/png" /><link href="/images/favicons/manifest.json" rel="manifest" /><link color="#5bbad5" href="../../../images/favicons/safari-pinned-tab-a188e924.svg" rel="mask-icon" /><link href="../../../images/favicons/favicon.ico" rel="shortcut icon" /><meta content="#da532c" name="msapplication-TileColor" /><meta content="../../../images/favicons/mstile-144x144-c2018144.png" name="msapplication-TileImage" /><meta content="/images/favicons/browserconfig.xml" name="msapplication-config" /><link href="../../../assets/stylesheets/all-bf2cb790.css" rel="stylesheet" /><script src="../../../assets/javascripts/all-4497cfc0.js" defer="defer"></script><link href="/guides/advanced-usage/rodauth-with-padrino.md" rel="alternate" type="text/markdown" /><script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.(md|txt|rss)"}}]}, "eagerness": "moderate"}]}</script><link href="https://padrinorb.com/blog.rss" rel="alternate" title="Blog - Padrino Ruby Web Framework" type="application/rss+xml" /></head><body class="guides guides_08_advanced-usage guides_08_advanced-usage_12_rodauth-with-padrino guides_08_advanced-usage_12_rodauth-with-padrino_index"><header class="site-header"><div class="site-header__inner container"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><button aria-keyshortcuts="/ Meta+K Control+K" aria-label="Search docs" class="search-trigger" id="search-open" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger__label">Search docs</span><span class="search-trigger__kbd"><kbd class="search-trigger__mod">⌘</kbd><kbd>K</kbd></span></button><nav aria-label="Main" class="site-nav" id="site-nav"><a href="/guides/" class="site-nav__link is-active">Guides</a><a href="/blog/" class="site-nav__link">Blog</a><a href="https://www.rubydoc.info/github/padrino/padrino-framework" class="site-nav__link">API</a><a href="/contribute/" class="site-nav__link">Contribute</a></nav><div class="site-header__actions"><button aria-label="Toggle dark mode" class="icon-button theme-toggle" id="theme-toggle" type="button"><svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><a aria-label="Padrino on GitHub" class="icon-button" href="https://github.com/padrino/padrino-framework"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Menu" class="icon-button site-header__menu" id="site-nav-toggle" type="button"><svg class="icon icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="icon icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div></header><main class="page"><div class="docs-layout container docs-layout--toc"><aside class="docs-sidebar" id="docs-sidebar"><button aria-controls="docs-sidebar-nav" aria-expanded="false" class="docs-sidebar__toggle" id="docs-sidebar-toggle" type="button"><span>All guides</span><svg class="icon icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="icon icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><nav aria-label="Section" class="sidebar" data-scroll-key="/_partials/guides_sidebar" id="docs-sidebar-nav"><h4 class="sidebar__header--first">Guides</h4><h5 class="sidebar__header"><a href="/guides/introduction/overview/">Introduction</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/introduction/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/introduction/why-learn-padrino/" class="sidebar__link">Why Learn Padrino?</a></li><li class="sidebar__item"><a href="/guides/introduction/examples/" class="sidebar__link">Examples</a></li><li class="sidebar__item"><a href="/guides/introduction/the-bleeding-edge/" class="sidebar__link">The Bleeding Edge</a></li><li class="sidebar__item"><a href="/guides/introduction/press/" class="sidebar__link">Press</a></li></ul><h5 class="sidebar__header"><a href="/guides/getting-started/overview/">Getting Started</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/getting-started/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/getting-started/basic-projects/" class="sidebar__link">Basic Projects</a></li><li class="sidebar__item"><a href="/guides/getting-started/installation/" class="sidebar__link">Installation</a></li><li class="sidebar__item"><a href="/guides/getting-started/blog-tutorial/" class="sidebar__link">Blog Tutorial</a></li></ul><h5 class="sidebar__header"><a href="/guides/features/overview/">Features</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/features/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/features/padrino-admin/" class="sidebar__link">Padrino Admin</a></li><li class="sidebar__item"><a href="/guides/features/padrino-mailer/" class="sidebar__link">Padrino Mailer</a></li><li class="sidebar__item"><a href="/guides/features/padrino-cache/" class="sidebar__link">Padrino Cache</a></li><li class="sidebar__item"><a href="/guides/features/mounting-applications/" class="sidebar__link">Mounting Applications</a></li><li class="sidebar__item"><a href="/guides/features/development-commands/" class="sidebar__link">Development Commands</a></li><li class="sidebar__item"><a href="/guides/features/extensions/" class="sidebar__link">Extensions</a></li><li class="sidebar__item"><a href="/guides/features/localization/" class="sidebar__link">Localization</a></li><li class="sidebar__item"><a href="/guides/features/rake-tasks/" class="sidebar__link">Rake Tasks</a></li><li class="sidebar__item"><a href="/guides/features/testing/" class="sidebar__link">Testing</a></li><li class="sidebar__item"><a href="/guides/features/authentication-without-the-admin/" class="sidebar__link">Authentication Without the Admin</a></li></ul><h5 class="sidebar__header"><a href="/guides/generators/overview/">Generators</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/generators/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/generators/projects/" class="sidebar__link">Projects</a></li><li class="sidebar__item"><a href="/guides/generators/plugins/" class="sidebar__link">Plugins</a></li><li class="sidebar__item"><a href="/guides/generators/controllers/" class="sidebar__link">Controllers</a></li><li class="sidebar__item"><a href="/guides/generators/models/" class="sidebar__link">Models</a></li><li class="sidebar__item"><a href="/guides/generators/migrations/" class="sidebar__link">Migrations</a></li><li class="sidebar__item"><a href="/guides/generators/mailers/" class="sidebar__link">Mailers</a></li><li class="sidebar__item"><a href="/guides/generators/sub-applications/" class="sidebar__link">Sub-Applications</a></li><li class="sidebar__item"><a href="/guides/generators/tiny-skeleton/" class="sidebar__link">Tiny Skeleton</a></li><li class="sidebar__item"><a href="/guides/generators/admin/" class="sidebar__link">Admin</a></li><li class="sidebar__item"><a href="/guides/generators/components/" class="sidebar__link">Components</a></li><li class="sidebar__item"><a href="/guides/generators/tasks/" class="sidebar__link">Tasks</a></li></ul><h5 class="sidebar__header"><a href="/guides/controllers/overview/">Controllers</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/controllers/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/controllers/routing/" class="sidebar__link">Routing</a></li><li class="sidebar__item"><a href="/guides/controllers/layouts/" class="sidebar__link">Layouts</a></li><li class="sidebar__item"><a href="/guides/controllers/provides-formats/" class="sidebar__link">Provides Format</a></li><li class="sidebar__item"><a href="/guides/controllers/params-whitelisting/" class="sidebar__link">Params Whitelisting</a></li><li class="sidebar__item"><a href="/guides/controllers/route-filters/" class="sidebar__link">Route Filters</a></li><li class="sidebar__item"><a href="/guides/controllers/prioritized-routes/" class="sidebar__link">Prioritized Routes</a></li><li class="sidebar__item"><a href="/guides/controllers/custom-conditions/" class="sidebar__link">Custom Conditions</a></li><li class="sidebar__item"><a href="/guides/controllers/parsing-params/" class="sidebar__link">Parsing Params</a></li><li class="sidebar__item"><a href="/guides/controllers/rendering/" class="sidebar__link">Rendering</a></li><li class="sidebar__item"><a href="/guides/controllers/sessions/" class="sidebar__link">Sessions</a></li><li class="sidebar__item"><a href="/guides/controllers/csrf-protection/" class="sidebar__link">CSRF Protection</a></li></ul><h5 class="sidebar__header"><a href="/guides/application-helpers/overview/">Application Helpers</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/application-helpers/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/application-helpers/output-helpers/" class="sidebar__link">Output Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/tag-helpers/" class="sidebar__link">Tag Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/asset-helpers/" class="sidebar__link">Asset Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/form-helpers/" class="sidebar__link">Form Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/form-builders/" class="sidebar__link">Form Builders</a></li><li class="sidebar__item"><a href="/guides/application-helpers/standard-form-builder/" class="sidebar__link">Standard Form Builder</a></li><li class="sidebar__item"><a href="/guides/application-helpers/custom-form-builders/" class="sidebar__link">Custom Form Builders</a></li><li class="sidebar__item"><a href="/guides/application-helpers/nested-object-form-support/" class="sidebar__link">Nested Object Form Support</a></li><li class="sidebar__item"><a href="/guides/application-helpers/format-helpers/" class="sidebar__link">Format Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/render-helpers/" class="sidebar__link">Render Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/custom-helpers/" class="sidebar__link">Custom Helpers</a></li><li class="sidebar__item"><a href="/guides/application-helpers/ujs-helpers/" class="sidebar__link">Unobtrusive JavaScript Helpers</a></li></ul><h5 class="sidebar__header"><a href="/guides/adding-components/overview/">Adding Components</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/adding-components/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/adding-components/persistence-engine/" class="sidebar__link">Persistence Engine</a></li><li class="sidebar__item"><a href="/guides/adding-components/javascript-engine/" class="sidebar__link">JavaScript Engine</a></li><li class="sidebar__item"><a href="/guides/adding-components/testing-library/" class="sidebar__link">Testing Library</a></li><li class="sidebar__item"><a href="/guides/adding-components/rendering-engine/" class="sidebar__link">Rendering Engine</a></li><li class="sidebar__item"><a href="/guides/adding-components/mocking-library/" class="sidebar__link">Mocking Library</a></li><li class="sidebar__item"><a href="/guides/adding-components/stylesheet-engine/" class="sidebar__link">Stylesheet Engine</a></li><li class="sidebar__item"><a href="/guides/adding-components/locale-translations/" class="sidebar__link">Locale Translations</a></li></ul><h5 class="sidebar__header"><a href="/guides/advanced-usage/overview/">Advanced Usage</a></h5><ul class="sidebar__items"><li class="sidebar__item"><a href="/guides/advanced-usage/overview/" class="sidebar__link">Overview</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/extending-padrino-projects/" class="sidebar__link">Extending Padrino Projects</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/3rd-party-plugins/" class="sidebar__link">3rd Party Plugins</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/asynchronous-concurrency-with-padrino/" class="sidebar__link">Concurrency</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/grape-with-padrino/" class="sidebar__link">Grape with Padrino</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/running-padrino-on-jruby/" class="sidebar__link">Running Padrino on JRuby</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/standalone-usage-in-sinatra/" class="sidebar__link">Standalone Usage in Sinatra</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/padrino-and-omniauth-overview/" class="sidebar__link">Padrino and OmniAuth Overview</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/deployment/" class="sidebar__link">Deployment</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/api-mode/" class="sidebar__link">API Mode</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/rack-3-and-sinatra-4/" class="sidebar__link">Rack 3 and Sinatra 4</a></li><li class="sidebar__item"><a href="/guides/advanced-usage/rodauth-with-padrino/" class="sidebar__link">Rodauth with Padrino</a></li></ul></nav><script>{
+  const nav = document.getElementById('docs-sidebar-nav');
+  const key = `sidebar-scroll:${nav.dataset.scrollKey}`;
+  const restore = () => {
+    try { nav.scrollTop = Number(sessionStorage.getItem(key)) || 0; } catch {}
+  };
+  restore();
+  addEventListener('pagereveal', restore);
+  addEventListener('pagehide', () => {
+    try { sessionStorage.setItem(key, nav.scrollTop); } catch {}
+  });
+}</script></aside><div class="docs-main"><article class="content"><div class="content__header"><p class="content__chapter-title">Advanced Usage</p><div class="page-actions"><button class="page-actions__copy" data-copy-url="/guides/advanced-usage/rodauth-with-padrino.md" type="button"><svg class="icon icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copy page</span></button><details class="page-actions__menu"><summary aria-label="More page actions"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="page-actions__list"><li><a href="/guides/advanced-usage/rodauth-with-padrino.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View as Markdown</a></li><li><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fpadrinorb.com%2Fguides%2Fadvanced-usage%2Frodauth-with-padrino.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open in ChatGPT</a></li><li><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fpadrinorb.com%2Fguides%2Fadvanced-usage%2Frodauth-with-padrino.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open in Claude</a></li></ul></details></div></div><h1 id="rodauth-with-padrino">Rodauth with Padrino</h1>
+<p><a href="https://rodauth.jeremyevans.net">Rodauth</a> is an authentication framework that
+runs as Rack middleware in front of your app. Use it when you need more than
+the login and roles of
+<a href="/guides/features/authentication-without-the-admin" title="Authentication Without the Admin"><code>Padrino::Auth</code></a>.</p>
+
+<p>This guide builds an app with sign-up and email verification, login and logout,
+password reset by email, &quot;remember me&quot;, and two-factor login with an
+authenticator app. Rodauth supplies the pages and the emails. Your app supplies
+the layout and the database.</p>
+<h2 id="1-create-the-project">1. Create the Project</h2>
+<p>Rodauth talks to the database through Sequel, so start with a Sequel project:</p>
+<div class="highlight"><pre class="syntax shell"><code><span class="nv">$ </span>padrino g project shop <span class="nt">-d</span> sequel <span class="nt">-a</span> sqlite <span class="nt">-e</span> erb <span class="nt">-t</span> minitest
+<span class="nv">$ </span><span class="nb">cd </span>shop
+</code></pre></div>
+<p>Add the gems. <code>bcrypt</code> hashes passwords, <code>rotp</code> and <code>rqrcode</code> are for two-factor
+login, and <code>dotenv</code> loads settings from a <code>.env</code> file:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># Gemfile</span>
+<span class="n">gem</span> <span class="s1">'rodauth'</span><span class="p">,</span> <span class="s1">'~&gt; 2.52'</span>
+<span class="n">gem</span> <span class="s1">'bcrypt'</span>
+<span class="n">gem</span> <span class="s1">'rotp'</span>
+<span class="n">gem</span> <span class="s1">'rqrcode'</span>
+<span class="n">gem</span> <span class="s1">'dotenv'</span><span class="p">,</span> <span class="ss">require: </span><span class="s1">'dotenv/load'</span>
+</code></pre></div><div class="highlight"><pre class="syntax shell"><code><span class="nv">$ </span>bundle <span class="nb">install</span> <span class="o">&amp;&amp;</span> bundle binstubs <span class="nt">--all</span>
+</code></pre></div>
+<p>Then write the two settings Rodauth needs to <code>.env</code>, which the project&#39;s
+<code>.gitignore</code> already leaves out of Git:</p>
+<div class="highlight"><pre class="syntax shell"><code><span class="nv">$ </span><span class="nb">echo</span> <span class="s2">"APP_URL=http://localhost:3000"</span> <span class="o">&gt;&gt;</span> .env
+<span class="nv">$ </span><span class="nb">echo</span> <span class="s2">"RODAUTH_SECRET=</span><span class="si">$(</span>bundle <span class="nb">exec </span>padrino rake secret | <span class="nb">tail</span> <span class="nt">-1</span><span class="si">)</span><span class="s2">"</span> <span class="o">&gt;&gt;</span> .env
+</code></pre></div>
+<ul>
+<li><code>APP_URL</code> is the address used in email links. By default, Rodauth takes it from
+the request&#39;s <code>Host</code> header, which lets an attacker make your app email a
+password reset link that points to their own site.</li>
+<li><code>RODAUTH_SECRET</code> signs email links, remember cookies and authenticator keys.
+Keep it out of your source and don&#39;t change it: a new secret breaks every
+authenticator app and remember cookie your users have set up.</li>
+</ul>
+<h2 id="2-create-the-tables">2. Create the Tables</h2>
+<p>Generate the <code>Account</code> model:</p>
+<div class="highlight"><pre class="syntax shell"><code><span class="nv">$ </span>bundle <span class="nb">exec </span>padrino g model Account email:string
+</code></pre></div>
+<p>Replace the migration it created with the tables Rodauth uses:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># db/migrate/001_create_accounts.rb</span>
+<span class="no">Sequel</span><span class="p">.</span><span class="nf">migration</span> <span class="k">do</span>
+  <span class="n">up</span> <span class="k">do</span>
+    <span class="n">create_table</span> <span class="ss">:accounts</span> <span class="k">do</span>
+      <span class="n">primary_key</span> <span class="ss">:id</span>
+      <span class="no">String</span> <span class="ss">:email</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">unique: </span><span class="kp">true</span>
+      <span class="no">Integer</span> <span class="ss">:status_id</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">default: </span><span class="mi">1</span> <span class="c1"># 1 unverified, 2 verified, 3 closed</span>
+      <span class="no">String</span> <span class="ss">:password_hash</span>
+    <span class="k">end</span>
+
+    <span class="n">create_table</span> <span class="ss">:account_verification_keys</span> <span class="k">do</span>
+      <span class="n">foreign_key</span> <span class="ss">:id</span><span class="p">,</span> <span class="ss">:accounts</span><span class="p">,</span> <span class="ss">primary_key: </span><span class="kp">true</span>
+      <span class="no">String</span> <span class="ss">:key</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span>
+      <span class="no">DateTime</span> <span class="ss">:requested_at</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">default: </span><span class="no">Sequel</span><span class="o">::</span><span class="no">CURRENT_TIMESTAMP</span>
+      <span class="no">DateTime</span> <span class="ss">:email_last_sent</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">default: </span><span class="no">Sequel</span><span class="o">::</span><span class="no">CURRENT_TIMESTAMP</span>
+    <span class="k">end</span>
+
+    <span class="n">create_table</span> <span class="ss">:account_password_reset_keys</span> <span class="k">do</span>
+      <span class="n">foreign_key</span> <span class="ss">:id</span><span class="p">,</span> <span class="ss">:accounts</span><span class="p">,</span> <span class="ss">primary_key: </span><span class="kp">true</span>
+      <span class="no">String</span> <span class="ss">:key</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span>
+      <span class="no">DateTime</span> <span class="ss">:deadline</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span>
+      <span class="no">DateTime</span> <span class="ss">:email_last_sent</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">default: </span><span class="no">Sequel</span><span class="o">::</span><span class="no">CURRENT_TIMESTAMP</span>
+    <span class="k">end</span>
+
+    <span class="n">create_table</span> <span class="ss">:account_remember_keys</span> <span class="k">do</span>
+      <span class="n">foreign_key</span> <span class="ss">:id</span><span class="p">,</span> <span class="ss">:accounts</span><span class="p">,</span> <span class="ss">primary_key: </span><span class="kp">true</span>
+      <span class="no">String</span> <span class="ss">:key</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span>
+      <span class="no">DateTime</span> <span class="ss">:deadline</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span>
+    <span class="k">end</span>
+
+    <span class="n">create_table</span> <span class="ss">:account_otp_keys</span> <span class="k">do</span>
+      <span class="n">foreign_key</span> <span class="ss">:id</span><span class="p">,</span> <span class="ss">:accounts</span><span class="p">,</span> <span class="ss">primary_key: </span><span class="kp">true</span>
+      <span class="no">String</span> <span class="ss">:key</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span>
+      <span class="no">Integer</span> <span class="ss">:num_failures</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">default: </span><span class="mi">0</span>
+      <span class="no">DateTime</span> <span class="ss">:last_use</span><span class="p">,</span> <span class="ss">null: </span><span class="kp">false</span><span class="p">,</span> <span class="ss">default: </span><span class="no">Sequel</span><span class="o">::</span><span class="no">CURRENT_TIMESTAMP</span>
+    <span class="k">end</span>
+
+    <span class="n">create_table</span> <span class="ss">:account_recovery_codes</span> <span class="k">do</span>
+      <span class="n">foreign_key</span> <span class="ss">:id</span><span class="p">,</span> <span class="ss">:accounts</span>
+      <span class="no">String</span> <span class="ss">:code</span>
+      <span class="n">primary_key</span> <span class="p">[</span><span class="ss">:id</span><span class="p">,</span> <span class="ss">:code</span><span class="p">]</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+
+  <span class="n">down</span> <span class="k">do</span>
+    <span class="n">drop_table</span> <span class="ss">:account_recovery_codes</span><span class="p">,</span> <span class="ss">:account_otp_keys</span><span class="p">,</span> <span class="ss">:account_remember_keys</span><span class="p">,</span>
+               <span class="ss">:account_password_reset_keys</span><span class="p">,</span> <span class="ss">:account_verification_keys</span><span class="p">,</span> <span class="ss">:accounts</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div><div class="highlight"><pre class="syntax shell"><code><span class="nv">$ </span>bundle <span class="nb">exec </span>padrino rake sq:migrate
+</code></pre></div><h2 id="3-configure-mail">3. Configure Mail</h2>
+<p>Rodauth sends its emails with the <a href="https://github.com/mikel/mail">Mail</a> gem that
+Padrino&#39;s mailer uses, but not through the app&#39;s <code>:delivery_method</code> setting. Set
+the gem&#39;s own defaults. In development, this writes each email to a file in
+<code>tmp/mail</code>:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># config/initializers/mail.rb</span>
+<span class="nb">require</span> <span class="s1">'mail'</span>
+
+<span class="no">Mail</span><span class="p">.</span><span class="nf">defaults</span> <span class="k">do</span>
+  <span class="k">case</span> <span class="no">Padrino</span><span class="p">.</span><span class="nf">env</span>
+  <span class="k">when</span> <span class="ss">:production</span>
+    <span class="n">delivery_method</span> <span class="ss">:smtp</span><span class="p">,</span> <span class="ss">address: </span><span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'SMTP_HOST'</span><span class="p">),</span> <span class="ss">port: </span><span class="mi">587</span><span class="p">,</span>
+                           <span class="ss">user_name: </span><span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'SMTP_USER'</span><span class="p">),</span> <span class="ss">password: </span><span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'SMTP_PASSWORD'</span><span class="p">)</span>
+  <span class="k">when</span> <span class="ss">:test</span>
+    <span class="n">delivery_method</span> <span class="ss">:test</span>
+  <span class="k">else</span>
+    <span class="n">delivery_method</span> <span class="ss">:file</span><span class="p">,</span> <span class="ss">location: </span><span class="no">Padrino</span><span class="p">.</span><span class="nf">root</span><span class="p">(</span><span class="s1">'tmp/mail'</span><span class="p">)</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div><h2 id="4-configure-rodauth">4. Configure Rodauth</h2>
+<p>Rodauth runs inside a small <a href="https://roda.jeremyevans.net">Roda</a> app. Create it
+in <code>lib/</code>:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># lib/rodauth_app.rb</span>
+<span class="k">class</span> <span class="nc">RodauthApp</span> <span class="o">&lt;</span> <span class="no">Roda</span>
+  <span class="c1"># Render Rodauth's pages in the Padrino layout, with Padrino's helpers.</span>
+  <span class="kp">include</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Helpers</span>
+  <span class="n">plugin</span> <span class="ss">:render</span><span class="p">,</span> <span class="ss">views: </span><span class="no">Padrino</span><span class="p">.</span><span class="nf">root</span><span class="p">(</span><span class="s1">'app/views'</span><span class="p">),</span> <span class="ss">layout: </span><span class="s1">'layouts/application'</span><span class="p">,</span>
+                  <span class="ss">engine_opts: </span><span class="p">{</span> <span class="s1">'erb'</span> <span class="o">=&gt;</span> <span class="no">Padrino</span><span class="o">::</span><span class="no">Rendering</span><span class="p">.</span><span class="nf">engine_configurations</span><span class="p">[</span><span class="ss">:erb</span><span class="p">]</span> <span class="p">}</span>
+  <span class="n">plugin</span> <span class="ss">:middleware</span><span class="p">,</span> <span class="ss">forward_response_headers: </span><span class="kp">true</span>
+
+  <span class="n">plugin</span> <span class="ss">:rodauth</span><span class="p">,</span> <span class="ss">csrf: </span><span class="kp">false</span> <span class="k">do</span>
+    <span class="n">enable</span> <span class="ss">:create_account</span><span class="p">,</span> <span class="ss">:verify_account</span><span class="p">,</span> <span class="ss">:login</span><span class="p">,</span> <span class="ss">:logout</span><span class="p">,</span> <span class="ss">:reset_password</span><span class="p">,</span>
+           <span class="ss">:remember</span><span class="p">,</span> <span class="ss">:otp</span><span class="p">,</span> <span class="ss">:recovery_codes</span>
+
+    <span class="n">db</span> <span class="no">Sequel</span><span class="o">::</span><span class="no">Model</span><span class="p">.</span><span class="nf">db</span>
+    <span class="n">account_password_hash_column</span> <span class="ss">:password_hash</span>
+    <span class="n">set_deadline_values?</span> <span class="kp">true</span>
+    <span class="n">hmac_secret</span> <span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'RODAUTH_SECRET'</span><span class="p">)</span>
+
+    <span class="n">base_url</span> <span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'APP_URL'</span><span class="p">)</span>
+    <span class="n">domain</span> <span class="no">URI</span><span class="p">(</span><span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s1">'APP_URL'</span><span class="p">)).</span><span class="nf">host</span>
+    <span class="n">email_from</span> <span class="p">{</span> <span class="s2">"Shop &lt;no-reply@</span><span class="si">#{</span><span class="n">domain</span><span class="si">}</span><span class="s2">&gt;"</span> <span class="p">}</span>
+
+    <span class="c1"># Padrino checks this token on every POST, before the request gets here.</span>
+    <span class="n">csrf_tag</span> <span class="p">{</span> <span class="o">|*|</span> <span class="n">scope</span><span class="p">.</span><span class="nf">csrf_token_field</span> <span class="p">}</span>
+
+    <span class="n">login_label</span> <span class="s1">'Email'</span>
+    <span class="n">password_minimum_length</span> <span class="mi">8</span>
+
+    <span class="c1"># After login, go to the page the visitor asked for, or to /account.</span>
+    <span class="n">login_redirect</span> <span class="s1">'/account'</span>
+    <span class="n">login_return_to_requested_location?</span> <span class="kp">true</span>
+    <span class="n">two_factor_auth_return_to_requested_location?</span> <span class="kp">true</span>
+    <span class="n">already_logged_in</span> <span class="p">{</span> <span class="n">redirect</span> <span class="n">login_redirect</span> <span class="p">}</span>
+
+    <span class="c1"># Give the session a new id at login, for server-side session stores.</span>
+    <span class="n">update_session</span> <span class="p">{</span> <span class="k">super</span><span class="p">();</span> <span class="n">request</span><span class="p">.</span><span class="nf">session_options</span><span class="p">[</span><span class="ss">:renew</span><span class="p">]</span> <span class="o">=</span> <span class="kp">true</span> <span class="p">}</span>
+
+    <span class="c1"># Remember me: a checkbox on the login form, for 14 days.</span>
+    <span class="n">login_additional_form_tags</span> <span class="k">do</span>
+      <span class="s1">'&lt;label&gt;&lt;input type="checkbox" name="remember" value="1"&gt; Remember me&lt;/label&gt;'</span>
+    <span class="k">end</span>
+    <span class="n">after_login</span> <span class="p">{</span> <span class="n">remember_login</span> <span class="k">if</span> <span class="n">param_or_nil</span><span class="p">(</span><span class="s1">'remember'</span><span class="p">)</span> <span class="p">}</span>
+    <span class="n">remember_cookie_options</span> <span class="ss">same_site: :lax</span><span class="p">,</span> <span class="ss">secure: </span><span class="no">Padrino</span><span class="p">.</span><span class="nf">env</span> <span class="o">==</span> <span class="ss">:production</span>
+
+    <span class="c1"># Recovery codes come and go with the authenticator app.</span>
+    <span class="n">auto_add_recovery_codes?</span> <span class="kp">true</span>
+    <span class="n">auto_remove_recovery_codes?</span> <span class="kp">true</span>
+  <span class="k">end</span>
+
+  <span class="n">route</span> <span class="k">do</span> <span class="o">|</span><span class="n">r</span><span class="o">|</span>
+    <span class="n">env</span><span class="p">[</span><span class="s1">'rodauth'</span><span class="p">]</span> <span class="o">=</span> <span class="n">rodauth</span>
+    <span class="n">rodauth</span><span class="p">.</span><span class="nf">load_memory</span>
+    <span class="n">r</span><span class="p">.</span><span class="nf">rodauth</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p><code>csrf: false</code> turns off Rodauth&#39;s own CSRF check, because Padrino&#39;s
+<code>protect_from_csrf</code> already covers these forms. Generated projects turn it on in
+<code>config/apps.rb</code>. Leave it on. For webhooks, leave out their paths with
+<code>set :protect_from_csrf, except: %r{\A/webhooks/}</code>. Don&#39;t use
+<code>allow_disabled_csrf</code>, which would leave Rodauth&#39;s forms unchecked.</p>
+
+<p>Restart the server after you change this file.</p>
+<h2 id="5-connect-it-to-the-app">5. Connect It to the App</h2>
+<p>Add the middleware to <code>app/app.rb</code>, below the <code>set :sessions</code> line:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># app/app.rb</span>
+<span class="n">use</span> <span class="no">RodauthApp</span>
+</code></pre></div>
+<p>Inside the app, Padrino runs its session and CSRF middleware first, so Rodauth
+shares the app&#39;s session.</p>
+
+<p>Add two helpers:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># app/helpers/rodauth_helper.rb</span>
+<span class="no">Shop</span><span class="o">::</span><span class="no">App</span><span class="p">.</span><span class="nf">helpers</span> <span class="k">do</span>
+  <span class="k">def</span> <span class="nf">rodauth</span>
+    <span class="n">env</span><span class="p">[</span><span class="s1">'rodauth'</span><span class="p">]</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="nf">current_account</span>
+    <span class="vi">@current_account</span> <span class="o">||=</span> <span class="no">Account</span><span class="p">[</span><span class="n">rodauth</span><span class="p">.</span><span class="nf">session_value</span><span class="p">]</span> <span class="k">if</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">authenticated?</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<p>Use <code>rodauth.authenticated?</code> to decide what someone may see.
+<code>rodauth.logged_in?</code> is already true after the password, before the two-factor
+code.</p>
+
+<p>Create the layout, <code>app/views/layouts/application.erb</code>. Padrino and Rodauth both
+render it:</p>
+<div class="highlight"><pre class="syntax erb"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html</span> <span class="na">lang=</span><span class="s">"en"</span><span class="nt">&gt;</span>
+<span class="nt">&lt;head&gt;</span>
+  <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;title&gt;</span>Shop<span class="nt">&lt;/title&gt;</span>
+<span class="nt">&lt;/head&gt;</span>
+<span class="nt">&lt;body&gt;</span>
+  <span class="nt">&lt;nav&gt;</span>
+    <span class="cp">&lt;%</span> <span class="k">if</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">logged_in?</span> <span class="cp">%&gt;</span>
+      <span class="cp">&lt;%=</span> <span class="n">link_to</span> <span class="s1">'Account'</span><span class="p">,</span> <span class="s1">'/account'</span> <span class="cp">%&gt;</span>
+      <span class="cp">&lt;%=</span> <span class="n">button_to</span> <span class="s1">'Sign out'</span><span class="p">,</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">logout_path</span><span class="p">,</span> <span class="ss">method: :post</span> <span class="cp">%&gt;</span>
+    <span class="cp">&lt;%</span> <span class="k">else</span> <span class="cp">%&gt;</span>
+      <span class="cp">&lt;%=</span> <span class="n">link_to</span> <span class="s1">'Sign in'</span><span class="p">,</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">login_path</span> <span class="cp">%&gt;</span>
+      <span class="cp">&lt;%=</span> <span class="n">link_to</span> <span class="s1">'Create an account'</span><span class="p">,</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">create_account_path</span> <span class="cp">%&gt;</span>
+    <span class="cp">&lt;%</span> <span class="k">end</span> <span class="cp">%&gt;</span>
+  <span class="nt">&lt;/nav&gt;</span>
+  <span class="cp">&lt;%=</span> <span class="n">flash_tag</span> <span class="ss">:notice</span><span class="p">,</span> <span class="ss">:error</span> <span class="cp">%&gt;</span>
+  <span class="cp">&lt;%=</span><span class="o">=</span> <span class="k">yield</span> <span class="cp">%&gt;</span>
+<span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span>
+</code></pre></div>
+<p>The <code>&lt;%==</code> matters: Rodauth&#39;s pages are plain strings, and <code>&lt;%= yield %&gt;</code> would
+escape their HTML. Rodauth&#39;s pages use this layout outside your app, so some
+things don&#39;t work in it:</p>
+
+<ul>
+<li>The app&#39;s own helpers, <code>current_account</code> included, and <code>settings</code>, <code>params</code> and
+<code>partial</code>.</li>
+<li>Helpers that take a block written with <code>&lt;% %&gt;</code>, such as <code>&lt;% form_tag ... do %&gt;</code>.
+Write the tag in HTML, with <code>&lt;%= csrf_token_field %&gt;</code> inside a form that posts.</li>
+<li><code>url(:account, :index)</code>. Call <code>Shop::App.url(:account, :index)</code> instead.</li>
+</ul>
+<h2 id="6-protect-a-controller">6. Protect a Controller</h2>
+<p><code>rodauth.require_account</code> sends visitors to the login page, and asks for the
+two-factor code when the account uses one:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># app/controllers/account.rb</span>
+<span class="no">Shop</span><span class="o">::</span><span class="no">App</span><span class="p">.</span><span class="nf">controllers</span> <span class="ss">:account</span> <span class="k">do</span>
+  <span class="n">before</span> <span class="p">{</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">require_account</span> <span class="p">}</span>
+
+  <span class="n">get</span> <span class="ss">:index</span> <span class="k">do</span>
+    <span class="n">render</span> <span class="s1">'account/index'</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div><div class="highlight"><pre class="syntax erb"><code><span class="c">&lt;%# app/views/account/index.erb %&gt;</span>
+<span class="nt">&lt;h1&gt;</span>Hello <span class="cp">&lt;%=</span> <span class="n">current_account</span><span class="p">.</span><span class="nf">email</span> <span class="cp">%&gt;</span><span class="nt">&lt;/h1&gt;</span>
+<span class="nt">&lt;p&gt;</span><span class="cp">&lt;%=</span> <span class="n">link_to</span> <span class="s1">'Two-factor login'</span><span class="p">,</span> <span class="n">rodauth</span><span class="p">.</span><span class="nf">two_factor_manage_path</span> <span class="cp">%&gt;</span><span class="nt">&lt;/p&gt;</span>
+</code></pre></div>
+<p>Rodauth returns to <code>/</code> after sign-up and password reset, so the app needs a home
+page too:</p>
+<div class="highlight"><pre class="syntax ruby"><code><span class="c1"># app/controllers/home.rb</span>
+<span class="no">Shop</span><span class="o">::</span><span class="no">App</span><span class="p">.</span><span class="nf">controllers</span> <span class="k">do</span>
+  <span class="n">get</span> <span class="ss">:index</span> <span class="k">do</span>
+    <span class="n">render</span> <span class="s1">'home/index'</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div><div class="highlight"><pre class="syntax erb"><code><span class="c">&lt;%# app/views/home/index.erb %&gt;</span>
+<span class="nt">&lt;h1&gt;</span>Welcome to the shop<span class="nt">&lt;/h1&gt;</span>
+</code></pre></div>
+<p>The filter covers the routes in its own <code>controllers</code> block, so add it to every
+block that needs it.</p>
+
+<p>Protect pages in the controller, as above, and not by path in <code>RodauthApp</code>.
+Padrino&#39;s router decodes a path before matching it and Roda doesn&#39;t, so
+<code>/%61ccount</code> would get past a check on <code>/account</code>.</p>
+<h2 id="7-try-it">7. Try It</h2><div class="highlight"><pre class="syntax shell"><code><span class="nv">$ </span>bundle <span class="nb">exec </span>padrino start
+</code></pre></div>
+<ol>
+<li>Open <code>http://localhost:3000/account</code>. You land on <code>/login</code>.</li>
+<li>Choose <strong>Create an account</strong> and enter your email. The verification email is
+in <code>tmp/mail</code>, in a file named after your address. Open its link and choose a
+password. You are signed in.</li>
+<li>Sign out, then sign in with <strong>Remember me</strong> ticked. Close and reopen the
+browser: you are still signed in.</li>
+<li>Sign out and follow <strong>Forgot Password?</strong> on the login page. The reset link is
+at the end of the same file. It works once, for one day.</li>
+<li>Sign in, open <strong>Two-factor login</strong> on the account page, scan the QR code with
+an authenticator app and enter your password and the code. The next login asks
+for a code after the password.</li>
+<li>Open <strong>Two-factor login</strong> again to see your recovery codes. Each one works
+once in place of a code, for when the phone is lost.</li>
+</ol>
+<h2 id="8-go-to-production">8. Go to Production</h2>
+<p>Set these on the server:</p>
+
+<ul>
+<li><code>SESSION_SECRET</code> and <code>RODAUTH_SECRET</code>, each from its own run of
+<code>padrino rake secret</code>.</li>
+<li><code>APP_URL</code>, your site&#39;s <code>https://</code> address.</li>
+<li><code>SMTP_HOST</code>, <code>SMTP_USER</code> and <code>SMTP_PASSWORD</code>.</li>
+</ul>
+
+<p>Serve the site over HTTPS. In production the session and remember cookies are
+sent over HTTPS only, so nobody can sign in over plain HTTP. Behind a proxy that
+handles TLS, have it send <code>X-Forwarded-Proto: https</code>.</p>
+<h2 id="going-further">Going Further</h2>
+<ul>
+<li><strong>Active Record:</strong> keep your project&#39;s ORM and let Rodauth share its
+connection. Add <code>gem &#39;sequel&#39;</code> and <code>gem &#39;sequel-activerecord_connection&#39;</code>, set
+<code>db Sequel.sqlite(extensions: :activerecord_connection)</code> (or <code>Sequel.postgres</code>)
+in <code>RodauthApp</code>, create the same tables in an Active Record migration, and load
+the account with <code>Account.find_by(id: rodauth.session_value)</code>.</li>
+<li><strong>An app mounted at <code>/shop</code>:</strong> set <code>prefix &#39;/shop&#39;</code>, <code>default_redirect &#39;/shop&#39;</code>
+and <code>login_redirect &#39;/shop/account&#39;</code> in <code>RodauthApp</code>. In the layout, use
+<code>Shop::App.url(:account, :index)</code> for the account link. Leave <code>APP_URL</code> without
+the path.</li>
+<li><strong>A project with the Padrino admin:</strong> the admin already has an <code>Account</code> model
+and an <code>accounts</code> table. Name Rodauth&#39;s <code>User</code> and <code>users</code>, and add
+<code>accounts_table :users</code>.</li>
+<li><strong>Change a page:</strong> Rodauth uses your template when one exists in <code>app/views</code>
+under its name, such as <code>login.erb</code> or <code>reset-password-email.erb</code>. Start from
+the original in the gem&#39;s <code>templates</code> folder, such as <code>login.str</code>, wrap each
+<code>#{...}</code> as <code>&lt;%== &quot;#{...}&quot; %&gt;</code>, and restart the server. The built-in pages use
+Bootstrap&#39;s class names.</li>
+<li><strong>Sign out everywhere:</strong> enable <code>:active_sessions</code>, create its table, and add
+<code>rodauth.check_active_session</code> after <code>rodauth.load_memory</code>. Without that line,
+the other sessions stay signed in. The choice is on the <code>/logout</code> page, so link
+to it instead of posting straight to it.</li>
+<li><strong>Change the email address:</strong> enable <code>:change_login</code> together with
+<code>:verify_login_change</code>, and create the table for the second one. Without it,
+people can switch to an address that isn&#39;t theirs.</li>
+<li><strong>More features:</strong> <code>:lockout</code> stops password guessing, and <code>:change_password</code>
+and <code>:close_account</code> let people manage the account. The
+<a href="https://rodauth.jeremyevans.net/documentation.html">Rodauth documentation</a>
+lists each feature&#39;s settings and tables.</li>
+</ul>
+<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/08_advanced-usage/12_rodauth-with-padrino.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-12-24</span></div></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#1-create-the-project">1. Create the Project</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#2-create-the-tables">2. Create the Tables</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#3-configure-mail">3. Configure Mail</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#4-configure-rodauth">4. Configure Rodauth</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#5-connect-it-to-the-app">5. Connect It to the App</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#6-protect-a-controller">6. Protect a Controller</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#7-try-it">7. Try It</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#8-go-to-production">8. Go to Production</a></li><li class="toc__item toc__item--h2"><a class="toc__link" href="#going-further">Going Further</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>

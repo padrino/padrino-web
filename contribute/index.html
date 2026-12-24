@@ -85,16 +85,21 @@ applied as quickly as possible:</p>
 way to get setup is to fork the
 <a href="https://github.com/padrino/padrino-framework">padrino repo</a>. For guide
 changes, fork the <a href="https://github.com/padrino/padrino-docs">docs repository</a>
-instead.</li>
+instead and skip steps 2, 3 and 5, which are for code.</li>
 <li>Write unit tests: If you add or modify functionality, it must include unit
 tests. If you don’t write tests, we have to, and this can hold up acceptance
-of the patch.</li>
+of the patch. Run <code>bundle install</code> once, then <code>bundle exec rake test</code>.</li>
 <li>Mind the README: If the patch adds or modifies a major feature, modify the
 README.rdoc file to reflect that. Again, if you don’t update the README, we
 have to, and this holds up acceptance.</li>
 <li>Push it: Once you’re ready, push your changes to a topic branch on your
 fork and open a pull request. If it fixes an issue, mention the issue
 number in the description.</li>
+<li>Add a changelog entry: Once the pull request has a number, add
+<code>changes/&lt;PR number&gt;.rdoc</code> with a line for each change users will notice,
+and push it to the same branch.
+<a href="https://github.com/padrino/padrino-framework/blob/master/AGENTS.md">AGENTS.md</a>
+has the format.</li>
 </ol>
 
 <p><strong>NOTE:</strong> we will take whatever we can get. If you prefer to attach a diff to

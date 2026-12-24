@@ -3,10 +3,11 @@
   <channel>
     <title>Blog - Padrino Ruby Web Framework</title>
     <description>Blog - Padrino Ruby Web Framework</description>
-    <link>http://padrinorb.com/</link>
+    <link>https://padrinorb.com/</link>
+    <atom:link href="https://padrinorb.com/blog.rss" rel="self" type="application/rss+xml"/>
     <item>
       <title>Padrino 0.18.8 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-18-8/</link>
+      <link>https://padrinorb.com/blog/padrino-0-18-8/</link>
       <description>&lt;p&gt;Padrino 0.18.8 brings two padrino-admin login fixes from &lt;a href="/blog/padrino-0-19-0/"&gt;0.19.0&lt;/a&gt; to 0.18.x, for apps that aren&amp;#39;t ready to move to 0.19 yet. Both are security fixes, so everyone on 0.18.x who uses padrino-admin should upgrade. Existing admin apps get the first with the gem update; the second needs a short edit to the generated account model, described below.&lt;/p&gt;
 &lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
 &lt;ul&gt;
@@ -26,7 +27,7 @@
     </item>
     <item>
       <title>Padrino 0.19.0 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-19-0/</link>
+      <link>https://padrinorb.com/blog/padrino-0-19-0/</link>
       <description>&lt;p&gt;Padrino 0.19.0 is out. It gathers the breaking changes and deprecation warnings listed below into one upgrade, adds a handful of generator components and view helpers, and makes development reloads safe under threaded servers. Each breaking change has a WARN or REMOVE line in the &lt;a href="https://github.com/padrino/padrino-framework/blob/0.19.0/CHANGES.rdoc"&gt;changelog&lt;/a&gt; that says what to do. Thanks to &lt;a href="https://github.com/achiurizo"&gt;@achiurizo&lt;/a&gt; and &lt;a href="https://github.com/nesquena"&gt;@nesquena&lt;/a&gt;, and to everyone who tried 0.19.0.rc1.&lt;/p&gt;
 &lt;h2 id="highlights"&gt;Highlights&lt;/h2&gt;
 &lt;ul&gt;
@@ -43,7 +44,7 @@
 &lt;ol&gt;
 &lt;li&gt;In your Gemfile, change the &lt;code&gt;padrino&lt;/code&gt; line to &lt;code&gt;gem &amp;#39;padrino&amp;#39;, &amp;#39;~&amp;gt; 0.19.0&amp;#39;&lt;/code&gt; and run &lt;code&gt;bundle update padrino&lt;/code&gt;. If your Gemfile lists the &lt;code&gt;padrino-*&lt;/code&gt; gems instead (projects generated with &lt;code&gt;--api&lt;/code&gt;), set each to &lt;code&gt;&amp;#39;~&amp;gt; 0.19.0&amp;#39;&lt;/code&gt; and update them by name. If it pins Rack 3.0, allow 3.1 (&lt;code&gt;gem &amp;#39;rack&amp;#39;, &amp;#39;~&amp;gt; 3.1&amp;#39;&lt;/code&gt;) and add &lt;code&gt;rack&lt;/code&gt; to the update.&lt;/li&gt;
 &lt;li&gt;Boot the app and run its tests. A removed server or generator component stops with a message naming its replacement when you start or generate with it, and ERB now renders with Erubi or Ruby&amp;#39;s ERB instead of Erubis; the removals are listed below.&lt;/li&gt;
-&lt;li&gt;Read the deprecation warnings printed at boot and during the tests. Each prints once and says what to use instead; most name the file and line. Deprecated code keeps working in 0.19.&lt;/li&gt;
+&lt;li&gt;Read the deprecation warnings printed at boot and during the tests. Each prints once and says what to use instead; most name the file and line. Deprecated code keeps working in 0.19. The one about a session secret in the app&amp;#39;s source prints only when the app starts in production; what to do about it is under Deprecated below.&lt;/li&gt;
 &lt;li&gt;Check the breaking changes below that apply to your app.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id="removed"&gt;Removed&lt;/h3&gt;
@@ -56,7 +57,7 @@
 &lt;li&gt;&lt;strong&gt;Routing:&lt;/strong&gt; route params and &lt;code&gt;provides:&lt;/code&gt; formats are percent-decoded once, as in Sinatra 4 (&lt;a href="https://github.com/padrino/padrino-framework/pull/2614"&gt;#2614&lt;/a&gt;); &lt;code&gt;after&lt;/code&gt; filters run on &lt;code&gt;error&lt;/code&gt; and &lt;code&gt;not_found&lt;/code&gt; pages (&lt;a href="https://github.com/padrino/padrino-framework/pull/2573"&gt;#2573&lt;/a&gt;); nested controllers inherit the outer &lt;code&gt;conditions:&lt;/code&gt; (&lt;a href="https://github.com/padrino/padrino-framework/pull/2479"&gt;#2479&lt;/a&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;params:&lt;/code&gt; filtering:&lt;/strong&gt; a nested controller without its own &lt;code&gt;params:&lt;/code&gt; inherits the outer one, a &lt;code&gt;{name}&lt;/code&gt; capture wins over a query value, &lt;code&gt;params: nil&lt;/code&gt; on a controller allows no params, and the rules for nested lists, &lt;code&gt;String&lt;/code&gt; entries and &lt;code&gt;pass&lt;/code&gt; changed (&lt;a href="https://github.com/padrino/padrino-framework/pull/2617"&gt;#2617&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2613"&gt;#2613&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2590"&gt;#2590&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2567"&gt;#2567&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2619"&gt;#2619&lt;/a&gt;). If your routes use &lt;code&gt;params:&lt;/code&gt; lists or &lt;code&gt;pass&lt;/code&gt;, read these changelog lines.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Access control:&lt;/strong&gt; &lt;code&gt;AccessControlError&lt;/code&gt; is now &lt;code&gt;Padrino::Auth::Error&lt;/code&gt;; registering again keeps the rules; subclasses use the parent&amp;#39;s rules; without a &lt;code&gt;login_page&lt;/code&gt;, a logged-in account that isn&amp;#39;t allowed gets 403 instead of 401; &lt;code&gt;redirect_back_or_default&lt;/code&gt; only redirects to paths on your site; a page rendered before login or logout needs a fresh CSRF token (&lt;a href="https://github.com/padrino/padrino-framework/pull/2522"&gt;#2522&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2610"&gt;#2610&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2612"&gt;#2612&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2487"&gt;#2487&lt;/a&gt;).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Existing admin projects&lt;/strong&gt; keep their generated account model and seeds. To take the new password rules and the safer &lt;code&gt;authenticate&lt;/code&gt;, edit &lt;code&gt;models/account.rb&lt;/code&gt; as the changelog shows (&lt;a href="https://github.com/padrino/padrino-framework/pull/2496"&gt;#2496&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2487"&gt;#2487&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Existing admin projects&lt;/strong&gt; keep their generated files. If yours was generated before 0.18.1, remove the &lt;a href="/blog/padrino-0-18-1/"&gt;login bypass&lt;/a&gt; first: anyone can use it to log in while the app runs in development. To take the new password rules and the safer &lt;code&gt;authenticate&lt;/code&gt;, edit &lt;code&gt;models/account.rb&lt;/code&gt; as the changelog shows (&lt;a href="https://github.com/padrino/padrino-framework/pull/2496"&gt;#2496&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2487"&gt;#2487&lt;/a&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Page cache:&lt;/strong&gt; default keys changed, so clear old cached pages after upgrading, and use &lt;code&gt;expire&lt;/code&gt; rather than deleting keys from the store (&lt;a href="https://github.com/padrino/padrino-framework/pull/2586"&gt;#2586&lt;/a&gt;). An app class with no name caches in memory (&lt;a href="https://github.com/padrino/padrino-framework/pull/2598"&gt;#2598&lt;/a&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Helpers:&lt;/strong&gt; script and stylesheet tags no longer write a default &lt;code&gt;type=&lt;/code&gt;, and &lt;code&gt;datetime_field_tag&lt;/code&gt; writes &lt;code&gt;type=&amp;quot;datetime-local&amp;quot;&lt;/code&gt;; update tests or CSS that select on these (&lt;a href="https://github.com/padrino/padrino-framework/pull/2493"&gt;#2493&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2494"&gt;#2494&lt;/a&gt;). Some other helper output changed too, such as boolean attributes and BigDecimal values (&lt;a href="https://github.com/padrino/padrino-framework/pull/2539"&gt;#2539&lt;/a&gt;, &lt;a href="https://github.com/padrino/padrino-framework/pull/2562"&gt;#2562&lt;/a&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; &lt;code&gt;Padrino.config&lt;/code&gt; is a plain object and Padrino no longer loads &lt;code&gt;ostruct&lt;/code&gt;, so &lt;code&gt;require &amp;#39;ostruct&amp;#39;&lt;/code&gt; if your app uses &lt;code&gt;OpenStruct&lt;/code&gt; (&lt;a href="https://github.com/padrino/padrino-framework/pull/2616"&gt;#2616&lt;/a&gt;). padrino-admin no longer loads padrino-gen, so use &lt;code&gt;Padrino::Inflections.pluralize(str)&lt;/code&gt; and its siblings instead of &lt;code&gt;&amp;quot;str&amp;quot;.pluralize&lt;/code&gt; (&lt;a href="https://github.com/padrino/padrino-framework/pull/2550"&gt;#2550&lt;/a&gt;). In development, an &lt;code&gt;after_load&lt;/code&gt; block must not make a synchronous request to the app&amp;#39;s own server (&lt;a href="https://github.com/padrino/padrino-framework/pull/2570"&gt;#2570&lt;/a&gt;). &lt;code&gt;MyApp.run!&lt;/code&gt; from another thread returns nil; mount the app and call &lt;code&gt;Padrino.run!&lt;/code&gt; (&lt;a href="https://github.com/padrino/padrino-framework/pull/2486"&gt;#2486&lt;/a&gt;).&lt;/li&gt;
@@ -78,7 +79,7 @@
     </item>
     <item>
       <title>Padrino 0.18.7 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-18-7/</link>
+      <link>https://padrinorb.com/blog/padrino-0-18-7/</link>
       <description>&lt;p&gt;Padrino 0.18.7 is a maintenance release for 0.18.x with 20 fixes: code reloading in development is faster and more dependable, &lt;code&gt;provides:&lt;/code&gt; routes stop answering 500 for unusual formats, generated admin pages behave as expected, and several helpers and caches are safer on JRuby and under concurrent requests.&lt;/p&gt;
 &lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
 &lt;ul&gt;
@@ -111,7 +112,7 @@
     </item>
     <item>
       <title>Padrino 0.18.6 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-18-6/</link>
+      <link>https://padrinorb.com/blog/padrino-0-18-6/</link>
       <description>&lt;p&gt;Padrino 0.18.6 is a security release for 0.18.x. Fragment caching marked every cached fragment as HTML-safe on a cache hit, so a block that returns plain text, such as &lt;code&gt;&amp;lt;%= cache(&amp;quot;bio_#{user.id}&amp;quot;) { user.bio } %&amp;gt;&lt;/code&gt;, was escaped the first time it rendered and written into the page unescaped from then on. Everyone on 0.18.x who caches fragments containing text that visitors can influence should upgrade. The advisory, &lt;a href="https://github.com/padrino/padrino-framework/security/advisories/GHSA-265j-4jw4-q597"&gt;GHSA-265j-4jw4-q597&lt;/a&gt; (padrino-cache), has the details.&lt;/p&gt;
 &lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
 &lt;ul&gt;
@@ -141,7 +142,7 @@
     </item>
     <item>
       <title>Padrino 0.18.5 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-18-5/</link>
+      <link>https://padrinorb.com/blog/padrino-0-18-5/</link>
       <description>&lt;p&gt;Padrino 0.18.5 is a routing release for 0.18.x: url generation and request routing are faster, most of all in apps with many routes, and the routing methods no longer change the options hashes you give them.&lt;/p&gt;
 &lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
 &lt;ul&gt;
@@ -168,7 +169,7 @@
     </item>
     <item>
       <title>Padrino 0.18.4 release</title>
-      <link>http://padrinorb.com/blog/padrino-0-18-4/</link>
+      <link>https://padrinorb.com/blog/padrino-0-18-4/</link>
       <description>&lt;p&gt;Padrino 0.18.4 is a security and performance release. On some text, &lt;code&gt;highlight&lt;/code&gt; took time that grew much faster than the text, so a few kilobytes could hold a request for seconds; it now takes time in proportion to the text. Everyone on 0.18.x who calls &lt;code&gt;highlight&lt;/code&gt; on text that visitors can influence, such as search results, should upgrade. Thanks to &lt;code&gt;@NotAFlightRisk&lt;/code&gt; for reporting it. The advisory, &lt;a href="https://github.com/padrino/padrino-framework/security/advisories/GHSA-3345-9xcr-8cjw"&gt;GHSA-3345-9xcr-8cjw&lt;/a&gt; (padrino-helpers), has the details.&lt;/p&gt;
 &lt;h2 id="changes"&gt;Changes&lt;/h2&gt;
 &lt;ul&gt;

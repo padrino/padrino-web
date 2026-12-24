@@ -108,11 +108,12 @@ applied as quickly as possible:
    changes, fork the [docs repository](https://github.com/padrino/padrino-docs)
    instead.
 2. Write unit tests: If you add or modify functionality, it must include unit
-   tests. If you don’t write tests, we have to, and this can hold up acceptance
-   of the patch.
-3. Mind the README: If the patch adds or modifies a major feature, modify the
-   README.rdoc file to reflect that. Again, if you don’t update the README, we
-   have to, and this holds up acceptance.
+   tests (`bundle exec rake test`). If you don’t write tests, we have to, and
+   this can hold up acceptance of the patch.
+3. Add a changelog entry: Add a one-line fragment in `changes/<PR number>.rdoc`
+   (see [AGENTS.md](https://github.com/padrino/padrino-framework/blob/master/AGENTS.md)
+   for the format and test/CI details), and update `README.rdoc` if the patch
+   adds or modifies a major feature.
 4. Push it: Once you’re ready, push your changes to a topic branch on your
    fork and open a pull request. If it fixes an issue, mention the issue
    number in the description.

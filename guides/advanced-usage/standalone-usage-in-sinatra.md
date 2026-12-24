@@ -53,6 +53,7 @@ register this mailer within your Sinatra application:
 ```ruby
 # app.rb
 require 'sinatra/base'
+require 'padrino-helpers'
 require 'padrino-mailer'
 
 class Application < Sinatra::Base
@@ -136,7 +137,7 @@ class Application < Sinatra::Base
   register Padrino::Rendering
 
   get('/') { render 'example/demo' } # Auto-renders 'views/example/demo.haml'
-  get('/demo') { render :haml, 'example/demo' } # Renders 'views/example/demo.haml'
+  get('/demo') { render :haml, :'example/demo' } # Renders 'views/example/demo.haml'
 end
 ```
 

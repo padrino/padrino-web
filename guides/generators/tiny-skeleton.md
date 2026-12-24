@@ -14,6 +14,6 @@ $ padrino g project tiny_app -d mongoid --tiny
 To use the tiny skeleton generator for app run in your project:
 
 ```shell
-$ padrino g app tiny_app --tiny
+$ padrino g app sub_app --tiny
 ```
 

@@ -78,6 +78,7 @@ You can also provide a custom `cache_key` in any route:
 
 ```ruby
 class SimpleApp < Padrino::Application
+  register Padrino::Helpers
   register Padrino::Cache
   enable :caching
 
@@ -200,6 +201,7 @@ fragment to be cached. It can be used in within a route:
 ```ruby
 # Caching a fragment
 class MyTweets < Padrino::Application
+  register Padrino::Helpers
   register Padrino::Cache  # includes helpers
   enable :caching          # turns on caching
 
@@ -209,7 +211,7 @@ class MyTweets < Padrino::Application
 
       @feed = cache("feed_for_#{username}", expires: 3) do
         @tweets = Tweet.all(username: username)
-        render 'partials/feedcontent'
+        render 'partials/feedcontent', layout: false
       end
 
       # Below outputs @feed somewhere in its markup
@@ -231,6 +233,7 @@ key:
 ```ruby
 # Multiple routes sharing the same cached fragment
 class MyTweets < Padrino::Application
+  register Padrino::Helpers
   register Padrino::Cache  # includes helpers
   enable :caching          # turns on caching
 
@@ -240,7 +243,7 @@ class MyTweets < Padrino::Application
 
       @feed = cache("feed_for_#{username}", expires: 3) do
         @tweets = Tweet.all(username: username)
-        render 'partials/feedcontent'
+        render 'partials/feedcontent', layout: false
       end
 
       # Below outputs @feed somewhere in its markup
@@ -252,7 +255,7 @@ class MyTweets < Padrino::Application
 
       @feed = cache("feed_for_#{username}", expires: 3) do
         @tweets = Tweet.all(username: username)
-        render 'partials/feedcontent'
+        render 'partials/feedcontent', layout: false
       end
 
       render 'feeds/show.iphone'
@@ -270,6 +273,7 @@ Finally, to DRY up things a bit, we might do:
 ```ruby
 # Multiple routes sharing the same cached fragment
 class MyTweets < Padrino::Application
+  register Padrino::Helpers
   register Padrino::Cache  # includes helpers
   enable :caching          # turns on caching
 
@@ -278,7 +282,7 @@ class MyTweets < Padrino::Application
     before do
       @feed = cache("feed_for_#{params[:username]}", expires: 3) do
         @tweets = Tweet.all(username: params[:username])
-        render 'partials/feedcontent'
+        render 'partials/feedcontent', layout: false
       end
     end
 
@@ -315,7 +319,8 @@ cache_key { request.path_info + '?' + params.slice('page').to_param }
 
 ## Caching Store
 
-You can set a global caching option or a per app caching options.
+`Padrino.cache` is one store for the whole project that you read and write
+yourself. The page and fragment helpers above use the store of their app.
 
 ### Global Caching Options
 
@@ -364,6 +369,9 @@ set :cache, Padrino::Cache.new(:Redis)
 set :cache, Padrino::Cache.new(:File, dir: Padrino.root('tmp', app_name.to_s, 'cache')) # default for named app classes
 ```
 
+To set it for every app, put the same `set :cache` line in the
+`Padrino.configure_apps` block of `config/apps.rb`.
+
 You can manage your cache from anywhere in your app:
 
 ```ruby
@@ -384,42 +392,43 @@ re-generate.
 #### Fragment-level expiration
 
 Using the example above of a tweet server, let's suppose our users have a
-tendency to post things they quickly regret. When we query our database for
-new tweets, let's check to see if any have been deleted. If so, we'll do our
-user a favor and instantly re-render the feed.
+tendency to post things they quickly regret. When a tweet is deleted, we'll do
+our user a favor and instantly re-render the feed.
 
 ```ruby
 # Expiring fragment-level cached content
 class MyTweets < Padrino::Application
+  register Padrino::Helpers
   register Padrino::Cache # includes helpers
   enable :caching         # turns on caching
-  enable :sessions        # we'll use this to store last time visited
-
-  COMPANY_FOUNDING = Time.utc(2010, 4)
 
   controller :tweets do
     get :feed, map: '/:username' do
-      last_visit = session[:last_visit] || params[:since] || COMPANY_FOUNDING
-
       username = params[:username]
-      @tweets = Tweet.since(last_visit, username: username).limit(100)
 
-      expire("feed since #{last_visit}") if @tweets.any? { |t| t.deleted_since?(last_visit) }
-
-      session[:last_visit] = Time.now
-      @feed = cache("feed since #{last_visit}", expires: 60) do
-        @tweets = @tweets.find_all { |t| !t.deleted? }
-        render 'partials/feedcontent'
+      @feed = cache("feed_for_#{username}", expires: 60) do
+        @tweets = Tweet.all(username: username)
+        render 'partials/feedcontent', layout: false
       end
 
       render 'feeds/show'
+    end
+
+    delete :destroy, map: '/:username/tweets/:id' do
+      username = params[:username]
+
+      # check here that the visitor may delete this tweet
+      Tweet.first(username: username, id: params[:id]).destroy
+      expire("feed_for_#{username}")
+
+      redirect url(:tweets, :feed, username: username)
     end
   end
 end
 ```
 
 Normally, this example will only re-cache feed content every 60 seconds, but
-it will do so immediately if any tweets have been deleted.
+it will do so immediately after a tweet is deleted.
 
 #### Page-level expiration
 

@@ -12,22 +12,22 @@
 }</script></aside><div class="docs-main"><article class="content"><div class="content__header"><p class="content__chapter-title">Application Helpers</p><div class="page-actions"><button class="page-actions__copy" data-copy-url="/guides/application-helpers/output-helpers.md" type="button"><svg class="icon icon--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Copy page</span></button><details class="page-actions__menu"><summary aria-label="More page actions"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="page-actions__list"><li><a href="/guides/application-helpers/output-helpers.md"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>View as Markdown</a></li><li><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fpadrinorb.com%2Fguides%2Fapplication-helpers%2Foutput-helpers.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open in ChatGPT</a></li><li><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fpadrinorb.com%2Fguides%2Fapplication-helpers%2Foutput-helpers.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open in Claude</a></li></ul></details></div></div><h1 id="output-helpers">Output Helpers</h1>
 <p>Output helpers are a collection of important methods for managing, capturing and
 displaying output in various ways and is used frequently to support higher-level
-helper functions. There are three output helpers worth mentioning:
-<code>content_for</code>, <code>capture_html</code>, and <code>concat_content</code></p>
+helper functions. The ones worth mentioning are <code>content_for</code>, <code>capture_html</code>,
+<code>concat_content</code> and <code>concat_safe_content</code>.</p>
 
 <p>The <code>content_for</code> functionality supports capturing content and then rendering
 this into a different place such as within a layout. One such popular example is
 including assets onto the layout from a template:</p>
-<div class="highlight"><pre class="syntax erb"><code># app/views/site/index.erb
-# ...
+<div class="highlight"><pre class="syntax erb"><code><span class="c">&lt;%# app/views/site/index.erb %&gt;</span>
+<span class="c">&lt;%# ... %&gt;</span>
 <span class="cp">&lt;%</span> <span class="n">content_for</span> <span class="ss">:assets</span> <span class="k">do</span> <span class="cp">%&gt;</span>
   <span class="cp">&lt;%=</span> <span class="n">stylesheet_link_tag</span> <span class="s1">'index'</span><span class="p">,</span> <span class="s1">'custom'</span> <span class="cp">%&gt;</span>
 <span class="cp">&lt;%</span> <span class="k">end</span> <span class="cp">%&gt;</span>
-# ...
+<span class="c">&lt;%# ... %&gt;</span>
 </code></pre></div>
 <p>Added to a template, this will capture the includes from the block and allow
 them to be yielded into the layout:</p>
-<div class="highlight"><pre class="syntax erb"><code># app/views/layout.erb
+<div class="highlight"><pre class="syntax erb"><code><span class="c">&lt;%# app/views/layouts/application.erb %&gt;</span>
 <span class="nt">&lt;head&gt;</span>
   <span class="nt">&lt;title&gt;</span>Example<span class="nt">&lt;/title&gt;</span>
   <span class="cp">&lt;%=</span> <span class="n">stylesheet_link_tag</span> <span class="s1">'style'</span> <span class="cp">%&gt;</span>
@@ -39,7 +39,7 @@ stylesheet include) into the location the content is yielded within the layout.<
 
 <p>You can also check if a <code>content_for</code> block exists for a given key using
 <code>content_for?</code>:</p>
-<div class="highlight"><pre class="syntax erb"><code># app/views/layout.erb
+<div class="highlight"><pre class="syntax erb"><code><span class="c">&lt;%# app/views/layouts/application.erb %&gt;</span>
 <span class="cp">&lt;%</span> <span class="k">if</span> <span class="n">content_for?</span><span class="p">(</span><span class="ss">:assets</span><span class="p">)</span> <span class="cp">%&gt;</span>
   <span class="nt">&lt;div&gt;</span><span class="cp">&lt;%=</span> <span class="n">yield_content</span> <span class="ss">:assets</span> <span class="cp">%&gt;</span><span class="nt">&lt;/div&gt;</span>
 <span class="cp">&lt;%</span> <span class="k">end</span> <span class="cp">%&gt;</span>
@@ -52,12 +52,16 @@ constructing a simplified <code>form_tag</code> helper which accepts a block.</p
 <span class="k">def</span> <span class="nf">form_tag</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">options</span> <span class="o">=</span> <span class="p">{},</span> <span class="o">&amp;</span><span class="n">block</span><span class="p">)</span>
   <span class="c1"># ... truncated ...</span>
   <span class="n">inner_form_html</span> <span class="o">=</span> <span class="n">capture_html</span><span class="p">(</span><span class="o">&amp;</span><span class="n">block</span><span class="p">)</span>
-  <span class="n">concat_content</span> <span class="s1">'&lt;form&gt;'</span> <span class="o">+</span> <span class="n">inner_form_html</span> <span class="o">+</span> <span class="s1">'&lt;/form&gt;'</span>
+  <span class="n">concat_safe_content</span> <span class="s1">'&lt;form&gt;'</span> <span class="o">+</span> <span class="n">inner_form_html</span> <span class="o">+</span> <span class="s1">'&lt;/form&gt;'</span>
 <span class="k">end</span>
 </code></pre></div>
 <p>This will capture the template body passed into the <code>form_tag</code> block and then
-append the content to the template through the use of <code>concat_content</code>. Note
-have been built to work for both haml and erb templates using the same syntax.</p>
+append the content to the template through the use of <code>concat_safe_content</code>,
+which adds HTML as it is; <code>concat_content</code> escapes text that isn&#39;t marked as
+safe.</p>
+
+<p>In ERB, call such a helper with <code>&lt;% %&gt;</code>: <code>&lt;% form_tag &#39;/register&#39; do %&gt;</code>. In Haml
+and Slim it returns the HTML instead, so call it with <code>=</code>: <code>= form_tag &#39;/register&#39; do</code>.</p>
 <h2 id="list-of-output-helpers">List of Output Helpers</h2>
 <ul>
 <li><code>content_for(key, &amp;block)</code>
@@ -86,9 +90,15 @@ have been built to work for both haml and erb templates using the same syntax.</
 <li><code>concat_content(text = &#39;&#39;)</code>
 
 <ul>
-<li>Outputs the given text to the templates buffer directly in erb or haml</li>
-<li><code>concat_content(&quot;This will be output to the template buffer in erb or
-haml&quot;)</code></li>
+<li>Outputs the given text to the template, escaping it unless it&#39;s marked as
+safe</li>
+<li><code>concat_content(&quot;This text will be escaped&quot;)</code></li>
+</ul></li>
+<li><code>concat_safe_content(text = &#39;&#39;)</code>
+
+<ul>
+<li>Outputs the given HTML to the template without escaping it</li>
+<li><code>concat_safe_content(&quot;&lt;b&gt;bold&lt;/b&gt;&quot;)</code></li>
 </ul></li>
 </ul>
-<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/06_application-helpers/02_output-helpers.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2025-11-21</span></div></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#list-of-output-helpers">List of Output Helpers</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>
+<footer class="doc-footer"><div class="doc-footer__meta"><a href="https://github.com/padrino/padrino-docs/edit/master/guides/06_application-helpers/02_output-helpers.html.md" class="doc-footer__edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg>Edit this page on GitHub</a><span>Last updated 2026-12-24</span></div></footer></article></div><aside class="docs-toc"><nav aria-label="On this page" class="toc"><p class="toc__title">On this page</p><ul class="toc__items"><li class="toc__item toc__item--h2"><a class="toc__link" href="#list-of-output-helpers">List of Output Helpers</a></li></ul></nav></aside></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a href="/" class="brand"><img src="../../../images/logo-6475397a.svg" alt="" class="brand__logo" /><span class="padrino-name">Padrino</span></a><p>The elegant Ruby web framework, built upon Sinatra.</p></div><div class="site-footer__column"><h2 class="site-footer__heading">Docs</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="https://www.rubydoc.info/github/padrino/padrino-framework">API reference</a></li><li><a href="/blog/">Blog</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Community</h2><ul><li><a href="https://github.com/padrino/padrino-framework">GitHub</a></li><li><a href="https://github.com/padrino/padrino-framework/issues">Issues</a></li><li><a href="/contribute/">Contribute</a></li></ul></div><div class="site-footer__column"><h2 class="site-footer__heading">Project</h2><ul><li><a href="https://github.com/padrino/padrino-framework/blob/master/LICENSE">MIT License</a></li><li><a href="/blog.rss">RSS feed</a></li><li><a href="https://www.unpolo.com/">Logo by unpolo</a></li></ul></div></div><p class="site-footer__legal">Padrino is released under the MIT License. Hosted on GitHub Pages.</p></div></footer><dialog aria-label="Search documentation" class="search-dialog" id="search"><div class="search-dialog__field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input aria-controls="search-results" autocomplete="off" id="search-input" placeholder="Search the guides" spellcheck="false" type="search" /><button class="search-dialog__close" id="search-close" type="button">Esc</button></div><ul aria-label="Results" class="search-results" id="search-results" role="listbox"></ul><p class="search-dialog__status" id="search-status">Type to search the guides.</p></dialog></body></html>

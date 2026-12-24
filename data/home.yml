@@ -115,11 +115,11 @@ toolkit:
   - icon: refresh
     title: Reloading
     text: Code changes reload automatically during development.
-    link: /guides/features/development-commands/
+    link: /guides/features/development-commands/#development-reloader
   - icon: file_text
     title: Logging
     text: One logger shared by your app, your ORM and other libraries.
-    link: /guides/features/development-commands/
+    link: /guides/features/development-commands/#logging
   - icon: terminal
     title: Rake & console
     text: Run tasks and open a console with your app loaded.

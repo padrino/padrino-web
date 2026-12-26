@@ -62,15 +62,12 @@ knowledge of different aspects as they become necessary within a system. This
 concept of genuine graduated complexity within a web development stack is
 relatively unique to Sinatra and Padrino in the Ruby web world.
 
-### Fast
+### Lightweight
 
-Sinatra and Padrino are **very fast** relative to other full stack frameworks.
-The Padrino stack is lightweight and slim, as a
-[2011 benchmark](https://github.com/DAddYE/web-frameworks-benchmark/wiki
-"2011 benchmark") (Ruby 1.8.7, Padrino 0.10.2) showed. While all benchmarks
-should be taken with a grain of salt, over the course of developing hundreds of
-applications, we have found that the memory usage, stability and requests per
-second speak for themselves.
+Padrino adds little that you didn't ask for. A new project is about a dozen files,
+with no ORM, JavaScript library or test framework until you choose one. Its gems also
+work on their own, so an existing Sinatra app can use only the view helpers, the
+mailer or the cache.
 
 ### Extensible
 
@@ -78,7 +75,7 @@ The other benefit of Sinatra and Padrino is the rich ecosystem of extensions
 that can be applied at any level of the stack. For Rack, there is a
 [wealth of middlewares](https://github.com/rack/rack/wiki/List-of-Middleware
 "wealth of middlewares") that can help do almost anything. For Sinatra, there is
-also a [large base](http://www.sinatrarb.com/extensions-wild.html "large base")
+also a [large base](https://sinatra.run/extensions-wild.html "large base")
 of extensions to add most any functionality you might need. Best of all, these
 are all 100% compatible with Padrino, and using our
 [Recipe Box](http://github.com/padrino/padrino-recipes "Recipe Box") and our use
@@ -114,9 +111,9 @@ installed correctly. Once you have Ruby and RubyGems installed locally, you
 should become familiar with the Ruby syntax. We recommend a few resources below
 to get yourself familiar with Ruby:
 
-- [TryRuby](https://web.archive.org/web/20180106175501/http://tryruby.org/levels/1/challenges/0 "TryRuby") – This is an
-  interactive tutorial that takes you step by step through learning Ruby. This
-  is highly recommended. Visit the site and type "help" to get started.
+- [TryRuby](https://try.ruby-lang.org/ "TryRuby") – An interactive tutorial that
+  takes you step by step through learning Ruby in your browser. This is highly
+  recommended.
 - [Learn to Program](https://pine.fm/LearnToProgram "Learn to Program") by Chris
   Pines – Excellent first Ruby tutorial, straightforward and excellent overview
   of the language.
@@ -138,14 +135,15 @@ Sinatra, the Ruby DSL for the web.
 ## Learning to Love Sinatra
 
 Padrino is a framework which builds on the existing functionality of the
-[Sinatra](http://sinatrarb.com "Sinatra") Ruby web DSL and provides a variety of
+[Sinatra](https://sinatra.run "Sinatra") Ruby web DSL and provides a variety of
 additional tools and helpers to extend this foundation. To use Padrino, one
 should be familiar with the basic usage of Sinatra itself.
 
-First, let's install Sinatra through RubyGems:
+First, let's install Sinatra through RubyGems, with Rackup and the Puma web server,
+which it needs to answer requests:
 
 ```shell
-$ gem install sinatra
+$ gem install sinatra rackup puma
 ```
 
 Thankfully, Sinatra is probably the easiest to learn tool for making web apps
@@ -162,9 +160,11 @@ end
 and then you can start the application with this in your terminal:
 
 ```shell
-$ ruby -rubygems app.rb
-== Sinatra has taken the stage ...
->> Listening on 0.0.0.0:4567
+$ ruby app.rb
+== Sinatra (v4.2.2) has taken the stage on 4567 for development with backup from Puma
+...
+* Listening on http://127.0.0.1:4567
+Use Ctrl-C to stop
 ```
 
 and then visit <http://localhost:4567/hi> in your web browser. It really is that
@@ -172,7 +172,7 @@ easy, but there's a lot more to learn!
 
 Resources for Sinatra are listed below:
 
-- [Sinatra Introduction](http://www.sinatrarb.com/intro.html "Sinatra
+- [Sinatra Introduction](https://sinatra.run/intro.html "Sinatra
   Introduction")
 - [Sinatra Book](https://github.com/sinatra/sinatra-book "Sinatra Book")
 - [Sinatra Github Repo](https://github.com/sinatra/sinatra "Sinatra Github
@@ -321,7 +321,7 @@ Name                                    | Description             | Author
 [padrino-contrib](https://github.com/padrino/padrino-contrib) | Extra libraries that are useful for use in Padrino. | [Padrino](https://github.com/padrino)
 [padrino-warden](https://github.com/jondot/padrino-warden) | Provides authentication for your Padrino application. | [jondot](https://github.com/jondot)
 [sinatra-simple-navigation](https://github.com/codeplant/sinatra-simple-navigation) | Creates a simple way to do navigation for Padrino and Sinatra. | [codeplant](https://github.com/codeplant)
-[Sinatra Wild Extensions](http://www.sinatrarb.com/extensions-wild.html) | Bunch of Sinatra which can be used alongside with Padrino. | -
+[Sinatra Wild Extensions](https://sinatra.run/extensions-wild.html) | Bunch of Sinatra which can be used alongside with Padrino. | -
 [padrino-pagination](https://github.com/sumskyi/padrino-pagination) | Pagination for Padrino (inactive since 2014). | [sumskyi](https://github.com/sumskyi)
 [rack-recaptcha](https://github.com/achiurizo/rack-recaptcha) | Rack Middleware for CAPTCHA verification via Recaptcha API | [achiurizo](https://github.com/achiurizo)
 [padrino-fields](https://github.com/activestylus/padrino-fields) |  Simple, flexible form helpers for the Padrino Framework (inactive since 2013). | [activestylus](https://github.com/activestylus)
@@ -854,37 +854,6 @@ Please note that previous screencast, written for Padrino 0.12.2, is available u
 
 --------------------------------------------------------------------------------
 
-## Study Guide
-
-To skip this tutorial or immediately see the complete blog tutorial project, you
-can checkout the
-[blog tutorial repository](https://github.com/padrino/blog-tutorial "blog tutorial
-repository") using git:
-
-
-```shell
-$ git clone https://github.com/padrino/blog-tutorial.git
-```
-
-
-<!--
-or even execute the
-[blog tutorial project template](https://github.com/padrino/padrino-recipes/blob/master/templates/sampleblog_template.rb "blog tutorial
-project template") which will automatically build the blog project step by step
-using our excellent template runner. You can do this simply by invoking:
-
-
-```shell
-$ padrino g project blog-tutorial --template sampleblog
-```
-
-
-To learn more about our template generator, be sure to check out the
-[generators guide](/guides/generators/overview "generators guide").
--->
-
---------------------------------------------------------------------------------
-
 ## Installation
 
 In order to develop a Padrino application, we have to do a few things.
@@ -964,34 +933,6 @@ The following important directories are also generated:
 
 For now, the defaults for the database connection settings (`config/database.rb`) are
 fine for this tutorial.
-
-
-This environment can be configured in `config/apps.rb` as:
-
-
-```ruby
-Padrino.configure_apps do
-  if RACK_ENV == 'production'
-    disable :reload
-    disable :reload_templates
-  else
-    enable :reload
-    enable :reload_templates
-  end
-end
-```
-
-
-or can be configured in `app/app.rb` as
-
-
-```ruby
-if Padrino.env == :production
-  # do production
-else
-  # non production here
-end
-```
 
 
 Let us also setup a few simple routes in our application to demonstrate the
@@ -1161,6 +1102,19 @@ $ padrino rake sq:migrate
 ```
 
 
+The tests use a database of their own. Migrate it too, now and after each later
+migration:
+
+
+```shell
+$ RACK_ENV=test padrino rake sq:migrate
+```
+
+
+`bundle exec rake spec` now runs the tests the generators wrote, which are pending until
+you fill them in. The [Testing](/guides/features/testing/ "Testing") guide shows how.
+
+
 Sequel fills in `created_at` only with its `timestamps` plugin, so turn it on in the
 post model now:
 
@@ -1202,7 +1156,7 @@ BlogTutorial::App.controllers :posts do
   end
 
   get :show, with: :id do
-    @post = Post[params[:id]]
+    @post = Post[params[:id]] || not_found
     render 'posts/show'
   end
 end
@@ -1212,8 +1166,9 @@ end
 This controller is defining routes that can be accessed via our application. The
 "http method" `get` starts off the declaration followed by a symbol representing
 the "action". Inside a block we store an instance variable fetching the
-necessary objects and then render a view template. This should look familiar to
-those coming from Rails or Sinatra.
+necessary objects and then render a view template. `not_found` answers with a 404
+when there's no post with that id. This should look familiar to those coming from
+Rails or Sinatra.
 
 Next, we'll want to create the views for the two controller actions we defined:
 `index` and `show`.
@@ -1221,8 +1176,6 @@ Next, we'll want to create the views for the two controller actions we defined:
 
 ```haml
 -# app/views/posts/index.haml
-- @title = "Welcome"
-
 #posts= partial 'posts/post', collection: @posts
 
 -# app/views/posts/_post.haml
@@ -1416,7 +1369,8 @@ end
 ```
 
 
-And run the migrations again: `$ padrino rake sq:migrate`
+And run the migrations again: `$ padrino rake sq:migrate`, and
+`$ RACK_ENV=test padrino rake sq:migrate` for the tests.
 
 
 We'll need to go
@@ -1644,6 +1598,7 @@ This is a guide intended to show you more features of Padrino.
 - [Rake Tasks](/guides/features/rake-tasks/ "Rake Tasks")
 - [Testing](/guides/features/testing/ "Testing")
 - [Authentication Without the Admin](/guides/features/authentication-without-the-admin/ "Authentication Without the Admin")
+- [Background Jobs](/guides/features/background-jobs/ "Background Jobs")
 
 ---
 
@@ -2130,6 +2085,9 @@ deliver(:sample, :registration_email, 'Bob', 'bob@bobby.com')
 ```
 
 And that will then deliver the email according the configured options.
+
+The visitor waits while the email is sent. To send it after the response instead, see
+[Background Jobs](/guides/features/background-jobs/ "Background Jobs").
 
 --------------------------------------------------------------------------------
 
@@ -3113,7 +3071,7 @@ writes to `project/models` unless you pass `--app`.
 # Extensions
 
 Extensions provide helper or class methods for Sinatra and Padrino applications.
-See [the Sinatra extensions page](http://www.sinatrarb.com/extensions-wild.html)
+See [the Sinatra extensions page](https://sinatra.run/extensions-wild.html)
 for more information about this topic.
 
 We also have some 3rd party extensions (ex: for
@@ -3233,7 +3191,9 @@ Then add each translated file next to the original, in the same `locale` folder 
 The request's locale can be set in a [route filter](http://padrinorb.com/guides/controllers/route-filters/):
 
 ```ruby
-# Route filter
+# app/app.rb
+use I18n::Middleware
+
 before do
   I18n.locale = :de
 end
@@ -3246,6 +3206,11 @@ get "/" do
   I18n.locale = :de
 end
 ```
+
+`I18n.locale` belongs to the thread, and a server uses the same thread for many
+requests. `use I18n::Middleware` (part of the i18n gem) returns to the default
+locale after each request. Without it, a visitor can get the language of the
+visitor before, unless a filter sets the locale for every request.
 
 By default Padrino will search for all `.yml` or `.rb` files located in
 `app/locale`; as an example try to add the following to your
@@ -3294,7 +3259,7 @@ add this to your `boot.rb` (or anywhere else):
 
 ```ruby
 Padrino.before_load do
-  I18n.locale = :it
+  I18n.default_locale = :it
 end
 ```
 
@@ -3750,6 +3715,78 @@ set :protect_from_csrf, Padrino.env != :test
 So a test can `post` without an `authenticity_token`. To test the protection
 itself, see [CSRF Protection](/guides/controllers/csrf-protection/#testing).
 
+## The test database
+
+The tests use the `test` database of `config/database.rb`, which starts out empty.
+Migrate it before the first run and after each new migration:
+
+```shell
+$ RACK_ENV=test bundle exec rake db:migrate
+```
+
+Without that, tests fail with an error such as `no such table: posts`. With PostgreSQL
+or MySQL, create the database first with `RACK_ENV=test bundle exec rake db:create`.
+
+What a test saves stays there for the next test and the next run. To start each test
+clean, run it in a transaction that is rolled back. Add this to the end of
+`spec/spec_helper.rb` in a project with Sequel:
+
+```ruby
+RSpec.configure do |conf|
+  conf.around do |example|
+    Sequel::Model.db.transaction(rollback: :always, auto_savepoint: true) { example.run }
+  end
+end
+```
+
+And with Active Record:
+
+```ruby
+RSpec.configure do |conf|
+  conf.around do |example|
+    ActiveRecord::Base.transaction(joinable: false) do
+      example.run
+      raise ActiveRecord::Rollback
+    end
+  end
+end
+```
+
+With minitest, add one of these to the end of `test/test_config.rb`. It covers the tests
+in `describe` blocks. For Sequel:
+
+```ruby
+class Minitest::Spec
+  def run
+    Sequel::Model.db.transaction(rollback: :always, auto_savepoint: true) { super }
+  end
+end
+```
+
+For Active Record:
+
+```ruby
+class Minitest::Spec
+  def run
+    result = nil
+    ActiveRecord::Base.transaction(joinable: false) do
+      result = super
+      raise ActiveRecord::Rollback
+    end
+    result
+  end
+end
+```
+
+Leave [browser tests](#browser-tests-with-capybara) out, since the server reads the records
+in another thread. With RSpec, start the block with
+`next example.run if example.metadata[:type] == :feature`; with minitest, start the method
+with `return super if self.class.include?(Capybara::DSL)`.
+
+Records saved before you added this are still there. To empty the test database, run
+`RACK_ENV=test bundle exec rake sq:drop db:create db:migrate`, or
+`ar:drop db:create db:migrate` with Active Record.
+
 ## Sessions
 
 rack-test keeps cookies between the requests of one test, so a session started
@@ -4183,6 +4220,143 @@ end
 
 ---
 
+# Features: Background Jobs
+
+# Background Jobs
+
+A background job does slow work, such as sending an email, outside the request, so the
+visitor doesn't wait for it. A second process, the worker, runs the jobs. Padrino works
+with any Ruby job library. This guide uses [Sidekiq](https://sidekiq.org), which keeps
+its queue in Redis, and an app with an `Order` model that has an `email`.
+
+## Set up the worker
+
+Add the gem, and have Redis 7 or later running:
+
+```shell
+$ bundle add sidekiq
+```
+
+The worker needs a file that loads your project:
+
+```ruby
+# config/worker.rb
+require_relative 'boot'
+Padrino.application
+```
+
+`Padrino.application` sets up your apps, as the web server does. Without it, a job that
+sends mail stops with `mailer 'order' is not registered`.
+
+Another library needs the same file: give it `config/worker.rb` where it asks what to
+load. A library that starts its worker from a rake task needs no file if the task
+depends on `:environment`, which does the same.
+
+## Write a job
+
+Jobs go in `lib`, which Padrino loads for you. Create the folder if your project doesn't
+have one:
+
+```ruby
+# lib/order_confirmation_job.rb
+class OrderConfirmationJob
+  include Sidekiq::Job
+
+  def perform(order_id)
+    order = Order[order_id] # with Active Record: Order.find(order_id)
+    Shop::App.deliver(:order, :confirmation, order.email)
+  end
+end
+```
+
+A job is no part of a request, so call `deliver` on the app that has the mailer. The
+mailer itself doesn't change:
+
+```ruby
+# app/mailers/order.rb
+Shop::App.mailer :order do
+  email :confirmation do |address|
+    from 'shop@example.com'
+    to address
+    subject 'Your order'
+    body 'Thank you for your order.'
+  end
+end
+```
+
+Queue the job in a route, once the record is saved. Pass the id, not the record, since
+arguments are stored as JSON:
+
+```ruby
+# app/controllers/orders.rb
+Shop::App.controllers :orders do
+  post :create do
+    order = Order.create(email: params[:email])
+    OrderConfirmationJob.perform_async(order.id)
+    'Thank you! A confirmation is on its way.'
+  end
+end
+```
+
+For links in the email, use `Shop::App.absolute_url` with a route of yours, such as
+`Shop::App.absolute_url(:orders, :show, id: 1)`, and give the app its address with `set :base_url, 'https://shop.example.com'`. There is no request to
+take the address from.
+
+## Run it in development
+
+Start the worker in a second terminal, next to `padrino start`:
+
+```shell
+$ bundle exec sidekiq -r ./config/worker.rb
+```
+
+How the email is sent is set in the app, as for any other: see the
+[mailer guide](/guides/features/padrino-mailer/#configuration).
+
+Restart the worker after an edit to a job or to anything it uses, such as a mailer or a
+model. Only the web server picks up edits by itself.
+
+## Test it
+
+Tests shouldn't need Redis. Add this to the end of your test helper to run each job
+right where it is queued:
+
+```ruby
+Padrino.application # sets up the mailers, as in the worker
+Sidekiq.testing!(:inline)
+```
+
+Before Sidekiq 8.1, use `require 'sidekiq/testing'` and `Sidekiq::Testing.inline!`
+instead of the second line.
+
+With `set :delivery_method, :test` in the test environment, the email is then in
+`Mail::TestMailer.deliveries`.
+
+## Run it in production
+
+Run the same command as a second process, next to the web server:
+
+```shell
+$ RACK_ENV=production bundle exec sidekiq -r ./config/worker.rb
+```
+
+On a platform that reads a `Procfile`, that is a second line:
+
+```yaml
+web: bundle exec padrino start -h 0.0.0.0 -p $PORT
+worker: bundle exec sidekiq -r ./config/worker.rb
+```
+
+- Give the worker the same environment variables as the web server, such as
+  `SESSION_SECRET` and `DATABASE_URL`. Set `REDIS_URL` for both, unless Redis runs on the
+  same machine.
+- Restart the worker on each deploy, or it keeps running the old code.
+- Sidekiq runs five jobs at a time. Give the
+  [database pool](/guides/advanced-usage/asynchronous-concurrency-with-padrino#thread-safety)
+  at least as many connections.
+
+---
+
 # Generators: Overview
 
 # Overview
@@ -4320,6 +4494,9 @@ project name, or any models or controllers overlap. Avoid naming your app
 `webrick`); an unknown server name stops with an error before any files are
 written. To use another Rack server, generate the project with a supported
 server and replace the server gem in its `Gemfile` afterwards.
+
+On Ruby 4.1, choose a server other than `thin` for now: `bundle install` can't compile
+the current release (1.2.7) of EventMachine, the gem it runs on.
 
 ## Examples
 
@@ -5788,15 +5965,17 @@ an incoming request:
 
 ```ruby
 Demo::App.controllers :projects do
-  def protect(*args)
+  def self.protect(protected)
     condition do
-      unless username == 'foo' && password == 'bar'
-        halt 403, 'Not Authorized'
+      auth = Rack::Auth::Basic::Request.new(request.env)
+      unless auth.provided? && auth.basic? && auth.credentials == %w[foo bar]
+        headers 'WWW-Authenticate' => 'Basic realm="Projects"'
+        halt 401, 'Not authorized'
       end
-    end
+    end if protected
   end
 
-  get '/', protect: true do
+  get :index, protect: true do
     'Only foo can see this'
   end
 end
@@ -6406,7 +6585,7 @@ class DownloadsApp < Padrino::Application
     path = File.expand_path(params[:name], base)
     halt 403, 'Forbidden' unless path.start_with?("#{base}/") && File.file?(path)
 
-    File.read(path)
+    send_file path, disposition: :attachment
   end
 end
 ```
@@ -6976,6 +7155,11 @@ a `form_for` or `fields_for`:
   - `submit_block(:username, class: 'big')`
 - `image_submit_block(source, options = {})`
   - `image_submit_block('submit.png', class: 'big')`
+
+The other text-like fields have a block helper of the same kind, such as
+`email_field_block(:email)`, `number_field_block(:age)` and
+`date_field_block(:birthday)`. `hidden_field`, `radio_button` and the check box
+and radio button groups have none.
 
 ---
 
@@ -8534,7 +8718,7 @@ libraries to use in your app.
 
 - [Rack Middlewares](https://github.com/rack/rack/wiki/List-of-Middleware "Rack
   Middlewares")
-- [Sinatra Extensions](http://www.sinatrarb.com/extensions-wild.html "Sinatra
+- [Sinatra Extensions](https://sinatra.run/extensions-wild.html "Sinatra
   Extensions")
 
 And, of course, never underestimate searching [GitHub](https://github.com
@@ -8974,7 +9158,7 @@ require 'padrino-core/application/routing'
 #   http://localhost:3000/custom-route
 #
 class MyApp < Sinatra::Application
-  register Padrino::Routing
+  register Padrino::Routing # first: above your routes, your filters and other extensions
 
   get :foo, map: '/' do
     'This is foo mapped as index'
@@ -9059,7 +9243,7 @@ class Application < Sinatra::Base
 end
 ```
 
-Register both before any route, in either order. `Padrino::Routing` replaces
+Register both before any route, `Padrino::Routing` first. It replaces
 Sinatra's route matching for the app (see [Padrino Routing](#padrino-routing)
 above), so routes defined before it stop answering, and a route defined before
 `Padrino::Cache` is never cached.
@@ -9319,7 +9503,8 @@ $ RACK_ENV=production bundle exec falcon serve --bind http://0.0.0.0:3000
 ```
 
 For threads, workers and processes, see
-[Concurrency](/guides/advanced-usage/asynchronous-concurrency-with-padrino).
+[Concurrency](/guides/advanced-usage/asynchronous-concurrency-with-padrino). For a
+worker process next to the server, see [Background Jobs](/guides/features/background-jobs/).
 
 ## Health check
 
@@ -9375,6 +9560,44 @@ Generated apps mark the session cookie Secure in production, so the app must
 see requests as HTTPS. Behind a proxy or load balancer that terminates TLS, have
 it send the `X-Forwarded-Proto: https` header; a site served over plain HTTP
 needs `secure: false`. See [Sessions](/guides/controllers/sessions "Sessions").
+
+## Limiting login attempts
+
+Padrino doesn't limit how often someone can try a password. In the action that
+checks it, count the attempts of each address in `Padrino.cache` and stop after ten
+in a minute. For the login of the admin:
+
+```ruby
+# admin/controllers/sessions.rb, in the controllers block
+before :create do
+  minute = Time.now.to_i / 60
+  attempts = Padrino.cache.increment("logins/#{request.ip}/#{minute}", 1, expires: 60)
+  halt 429, 'Too many attempts. Try again in a minute.' if attempts > 10
+end
+```
+
+This slows down guessing from one address. Someone with many addresses gets ten
+attempts from each, so long passwords still matter.
+
+Behind a proxy, `request.ip` comes from headers that a visitor can write too. Have the
+proxy that visitors reach first replace them. In nginx:
+
+```nginx
+proxy_set_header X-Forwarded-For $remote_addr;
+proxy_set_header Forwarded "";
+```
+
+`Padrino.cache` is in the memory of each process. If you run several, count in Redis,
+with `gem 'moneta'` and `gem 'redis'` in your `Gemfile`:
+
+```ruby
+# config/boot.rb
+Padrino.before_load do
+  Padrino.cache = Padrino::Cache.new(:Redis, url: ENV['REDIS_URL'])
+end
+```
+
+The login then needs Redis: while it can't be reached, signing in answers with an error.
 
 ## Database
 

@@ -52,8 +52,13 @@ jobs:
         with:
           bundler-cache: true
 
+      # Middleman only logs front matter that it can't read (a date with a time but no UTC, say), and builds the page
+      # without its title and tags
       - name: Build site
-        run: bundle exec middleman build
+        run: |
+          set -o pipefail
+          bundle exec middleman build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          ! grep "YAML Exception" "$RUNNER_TEMP/build.log"
 
       - name: Check build output
         run: |

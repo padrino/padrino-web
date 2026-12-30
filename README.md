@@ -16,7 +16,7 @@ Built using [Middleman](https://github.com/middleman/middleman).
    git clone --recurse-submodules https://github.com/padrino/padrino-web.git
    ```
 
-2. Install Ruby 3.1 (see `.ruby-version`) and the gem dependencies.
+2. Install Ruby 3.4 (see `.ruby-version`) and the gem dependencies.
 
    ```shell
    bundle install

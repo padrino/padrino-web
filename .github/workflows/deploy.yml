@@ -19,8 +19,7 @@ permissions:
 jobs:
   build:
     name: Build site
-    # ubuntu-latest is ubuntu-26.04, which has no build of the Ruby in .ruby-version (3.1)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
       group: build-${{ github.ref }}

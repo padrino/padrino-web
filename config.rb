@@ -115,6 +115,13 @@ set :js_dir, 'assets/javascripts'
 set :markdown_engine, :redcarpet
 set :markdown, :tables => true, :autolink => true, :gh_blockcode => true,
     :fenced_code_blocks => true, renderer: CustomRenderer
+
+# Without this, yield_content escapes what a Slim template captures with content_for: Middleman 4.6 gives
+# Slim a buffer that marks its HTML as safe only when Action View is installed.
+require 'temple/generators/rails_output_buffer'
+Temple::Generators::RailsOutputBuffer.set_options(buffer_class: 'ActiveSupport::SafeBuffer')
+set :slim, generator: Temple::Generators::RailsOutputBuffer
+
 set :default_title, 'The Elegant Ruby Web Framework'
 set :default_description, 'Padrino is a Ruby web framework built on Sinatra, with generators, ' \
   'helpers, an admin, mailers and caching, while staying small, fast and modular.'
